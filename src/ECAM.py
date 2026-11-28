@@ -1,5 +1,5 @@
 from turtle import *
-from keyboard import *
+import keyboard
 from time import *
 
 
@@ -21,6 +21,78 @@ def default_screen():
     forward(200)
     setheading(0)
 
+    color('White')
+    penup()
+    goto(0,180)
+    pendown()
+    write("N1", align="center", font=("Courier", 16, "normal"))
+    color('CadetBlue1')
+    penup()
+    goto(0,160)
+    pendown()
+    write("%", align="center", font=("Courier", 16, "normal"))
+
+    color('White')
+    penup()
+    goto(0,100)
+    pendown()
+    write("EGT", align="center", font=("Courier", 16, "normal"))
+    color('CadetBlue1')
+    penup()
+    goto(0,80)
+    pendown()
+    write("%", align="center", font=("Courier", 16, "normal"))
+
+    color('White')
+    penup()
+    goto(0,20)
+    pendown()
+    write("N2", align="center", font=("Courier", 16, "normal"))
+    color('CadetBlue1')
+    penup()
+    goto(0,0)
+    pendown()
+    write("%", align="center", font=("Courier", 16, "normal"))
+
+    color('White')
+    penup()
+    goto(0,-30)
+    pendown()
+    write("FF", align="center", font=("Courier", 16, "normal"))
+    color('CadetBlue1')
+    penup()
+    goto(0,-50)
+    pendown()
+    write("KG/H", align="center", font=("Courier", 16, "normal"))
+
+
+
+
+
+
+
+
+
+
+def FOB(N):
+    color('chartreuse')
+    penup()
+    goto(-190,-100)
+    pendown()
+    write(N, align="left", font=("Courier", 16, "normal"))
+    penup()
+    goto(-245,-100)
+    pendown()
+    color('white')
+    write("FOB :", align="left", font=("Courier", 16, "normal"))
+    penup()
+    goto(-130,-100)
+    pendown()
+    color('CadetBlue1')
+    write("KG", align="left", font=("Courier", 16, "normal"))
+
+
+
 
 
 def Circular_Gauge(X,Y,Size):
@@ -40,9 +112,10 @@ screen.setup(width=500, height=500)
 speed(0)
 tracer(0,0)
 start()
-Circular_Gauge(-100,90,40)
-Circular_Gauge(100,90,40)
+Circular_Gauge(-100,140,40)
+Circular_Gauge(100,140,40)
 default_screen()
+FOB(35000)
 tracer(1,0)
 sleep(10)
 
