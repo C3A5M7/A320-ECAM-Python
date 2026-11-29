@@ -160,7 +160,16 @@ def Circular_Gauge(X,Y,Size):
     penup()
     goto(X,Y)
     pendown()
-    circle(Size)    
+    circle(Size)   
+
+def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+    penup()
+    goto(X,Y)
+    color('chartreuse')
+    setheading(210-(Angle*2.1))
+    pendown()
+    forward(Size)
+    setheading(0)
 
 
 def POST_MEMO(N,Text,Color):
@@ -193,8 +202,12 @@ screen.setup(width=500, height=500)
 speed(0)
 tracer(0,0)
 start()
+
 Circular_Gauge(-100,140,40)
+Arrow(-100,180,40,50)       # size to fit size from gauge and y= y_gauge + size_gauge
 Circular_Gauge(100,140,40)
+Arrow(100,180,40,10)
+
 default_screen()
 FOB(35000)
 FuelFlow_Left(1200)
