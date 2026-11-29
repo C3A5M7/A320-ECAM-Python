@@ -87,6 +87,31 @@ def default_screen():
 
 
 
+def N2_Left(N):
+
+    color('chartreuse')
+    penup()
+    goto(100,15)
+    pendown()
+    write(N, align="center", font=("Courier", 16, "normal"))
+    penup()
+
+
+
+def N2_Right(N):
+    color('chartreuse')
+    penup()
+    goto(-100,15)
+    pendown()
+    write(N, align="center", font=("Courier", 16, "normal"))
+    penup()
+
+
+
+
+
+
+
 
 def FuelFlow_Left(N):
     color('chartreuse')
@@ -153,6 +178,9 @@ default_screen()
 FOB(35000)
 FuelFlow_Left(1200)
 FuelFlow_Right(1260)
+
+N2_Left(85.6)
+N2_Right(89.2)
 tracer(1,0)
 sleep(10)
 
