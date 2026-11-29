@@ -88,6 +88,21 @@ def default_screen():
 
 
 
+def FuelFlow_Left(N):
+    color('chartreuse')
+    penup()
+    goto(-100,-40)
+    pendown()
+    write(N, align="center", font=("Courier", 16, "normal"))
+    penup()
+
+def FuelFlow_Right(N):
+    color('chartreuse')
+    penup()
+    goto(100,-40)
+    pendown()
+    write(N, align="center", font=("Courier", 16, "normal"))
+    penup()
 
 
 
@@ -136,6 +151,8 @@ Circular_Gauge(-100,140,40)
 Circular_Gauge(100,140,40)
 default_screen()
 FOB(35000)
+FuelFlow_Left(1200)
+FuelFlow_Right(1260)
 tracer(1,0)
 sleep(10)
 
