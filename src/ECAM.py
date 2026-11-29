@@ -88,7 +88,6 @@ def default_screen():
 
 
 def N2_Left(N):
-
     color('chartreuse')
     penup()
     goto(100,15)
@@ -162,6 +161,32 @@ def Circular_Gauge(X,Y,Size):
     pendown()
     circle(Size)   
 
+
+def EGT_Gauge(X,Y,Size):
+    color('White')
+    penup()
+    goto(X,Y)
+    pendown()
+    circle(Size)
+    penup()
+    
+    color('MidnightBlue')
+    goto(X-Size,Y+Size)
+    pendown()
+    begin_fill()
+    goto(X-Size,Y+Size)
+    goto(X+Size,Y+Size)
+    goto(X+Size,Y-Size)
+    goto(X-Size,Y-Size)
+    goto(X-Size,Y+Size)
+    end_fill()
+    penup()
+
+
+
+
+
+
 def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     penup()
     goto(X,Y)
@@ -224,6 +249,12 @@ Throttle_ring(-100,180,40,50)
 Circular_Gauge(100,140,40)
 Arrow(100,180,40,10)
 Throttle_ring(100,180,40,10)
+
+EGT_Gauge(100,40,40)
+EGT_Gauge(-100,40,40)
+
+
+
 
 default_screen()
 FOB(35000)
