@@ -162,7 +162,12 @@ def Circular_Gauge(X,Y,Size):
     pendown()
     circle(Size)    
 
-
+def MEMO(N,Text,Color):
+    color(Color)
+    penup()
+    goto(-200,-110+(-N*15))
+    pendown()
+    write(Text, align="left", font=("Courier", 16, "normal"))
 
 
 
@@ -178,9 +183,13 @@ default_screen()
 FOB(35000)
 FuelFlow_Left(1200)
 FuelFlow_Right(1260)
+MEMO(1,"FLAPS",'chartreuse')
+MEMO(2,"T.O CONFIG",'chartreuse')
+
 
 N2_Left(85.6)
 N2_Right(89.2)
+hideturtle()
 tracer(1,0)
 sleep(10)
 
