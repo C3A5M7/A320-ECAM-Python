@@ -162,6 +162,15 @@ def Circular_Gauge(X,Y,Size):
     pendown()
     circle(Size)    
 
+
+def POST_MEMO(N,Text,Color):
+    color(Color)
+    penup()
+    goto(-80,-110+(-N*15))
+    pendown()
+    write(Text, align="left", font=("Courier", 16, "normal"))
+
+
 def PRE_MEMO(N,Text,Color):
     color(Color)
     penup()
@@ -193,7 +202,7 @@ FuelFlow_Right(1260)
 PRE_MEMO(1,"T.O",'chartreuse')
 MEMO(1,"FLAPS",'chartreuse')
 MEMO(2,"T.O CONFIG",'chartreuse')
-
+POST_MEMO(2,"CHECK",'CadetBlue1')
 
 N2_Left(85.6)
 N2_Right(89.2)
