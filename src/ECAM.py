@@ -172,6 +172,20 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     setheading(0)
 
 
+
+def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+    penup()
+    goto(X,Y)
+    color('CadetBlue1')
+    setheading(210-(Angle*2.1))
+    forward(Size)
+    right(90)
+    pendown()
+    circle(4)
+    setheading(0)
+    penup()
+
+
 def POST_MEMO(N,Text,Color):
     color(Color)
     penup()
@@ -204,9 +218,12 @@ tracer(0,0)
 start()
 
 Circular_Gauge(-100,140,40)
-Arrow(-100,180,40,50)       # size to fit size from gauge and y= y_gauge + size_gauge
+Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
+Throttle_ring(-100,180,40,50)  
+
 Circular_Gauge(100,140,40)
 Arrow(100,180,40,10)
+Throttle_ring(100,180,40,10)
 
 default_screen()
 FOB(35000)
