@@ -159,7 +159,19 @@ def Circular_Gauge(X,Y,Size):
     penup()
     goto(X,Y)
     pendown()
-    circle(Size)   
+    circle(Size)
+
+    color('MidnightBlue')
+    goto(X-Size/2,Y+Size)
+    pendown()
+    begin_fill()
+    goto(X-Size/2,Y+Size)
+    goto(X+Size,Y+Size)
+    goto(X+Size,Y-Size/2)
+    goto(X-Size/2,Y-Size/2)
+    goto(X-Size/2,Y+Size)
+    end_fill()
+    penup()   
 
 
 def EGT_Gauge(X,Y,Size):
