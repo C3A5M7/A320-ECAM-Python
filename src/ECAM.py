@@ -2,7 +2,15 @@ from turtle import *
 import keyboard
 from time import *
 
-
+N1T=Turtle()        #Turtle for N1
+N1AT=Turtle()       #Turtle for N1 Arrow
+TROT=Turtle()       #Turtle for Throttle ring
+N2T=Turtle()        #Turtle for N2
+EGTT=Turtle()       #Turtle for EGT
+EGTAT=Turtle()      #Turtle for EGT Arrow
+FFT=Turtle()        #Turtle for FF
+FOBT=Turtle()       #Turtle for FOB
+MEMOT=Turtle()      #Turtle for MEMO and Post and Pre and Warn
 #Color Used    
 #Green - 'chartreuse'
 #Light Blue - 'CadetBlue1'
@@ -95,22 +103,22 @@ def default_screen():
 
 
 def N2_Left(N):
-    color('chartreuse')
-    penup()
-    goto(-100,15)
-    pendown()
-    write(N, align="center", font=("Courier", 16, "normal"))
-    penup()
+    N2T.color('chartreuse')
+    N2T.penup()
+    N2T.goto(-100,15)
+    N2T.pendown()
+    N2T.write(N, align="center", font=("Courier", 16, "normal"))
+    N2T.penup()
 
 
 
 def N2_Right(N):
-    color('chartreuse')
-    penup()
-    goto(100,15)
-    pendown()
-    write(N, align="center", font=("Courier", 16, "normal"))
-    penup()
+    N2T.color('chartreuse')
+    N2T.penup()
+    N2T.goto(100,15)
+    N2T.pendown()
+    N2T.write(N, align="center", font=("Courier", 16, "normal"))
+    N2T.penup()
 
 
 
@@ -120,20 +128,20 @@ def N2_Right(N):
 
 
 def FuelFlow_Left(N):
-    color('chartreuse')
-    penup()
-    goto(-100,-40)
-    pendown()
-    write(N, align="center", font=("Courier", 16, "normal"))
-    penup()
+    FFT.color('chartreuse')
+    FFT.penup()
+    FFT.goto(-100,-40)
+    FFT.pendown()
+    FFT.write(N, align="center", font=("Courier", 16, "normal"))
+    FFT.penup()
 
 def FuelFlow_Right(N):
-    color('chartreuse')
-    penup()
-    goto(100,-40)
-    pendown()
-    write(N, align="center", font=("Courier", 16, "normal"))
-    penup()
+    FFT.color('chartreuse')
+    FFT.penup()
+    FFT.goto(100,-40)
+    FFT.pendown()
+    FFT.write(N, align="center", font=("Courier", 16, "normal"))
+    FFT.penup()
 
 
 
@@ -141,90 +149,90 @@ def FuelFlow_Right(N):
 
 
 def FOB(N):
-    color('chartreuse')
-    penup()
-    goto(-190,-100)
-    pendown()
-    write(N, align="left", font=("Courier", 16, "normal"))
-    penup()
-    goto(-245,-100)
-    pendown()
-    color('white')
-    write("FOB :", align="left", font=("Courier", 16, "normal"))
-    penup()
-    goto(-130,-100)
-    pendown()
-    color('CadetBlue1')
-    write("KG", align="left", font=("Courier", 16, "normal"))
+    FOBT.color('chartreuse')
+    FOBT.penup()
+    FOBT.goto(-190,-100)
+    FOBT.pendown()
+    FOBT.write(N, align="left", font=("Courier", 16, "normal"))
+    FOBT.penup()
+    FOBT.goto(-245,-100)
+    FOBT.pendown()
+    FOBT.color('white')
+    FOBT.write("FOB :", align="left", font=("Courier", 16, "normal"))
+    FOBT.penup()
+    FOBT.goto(-130,-100)
+    FOBT.pendown()
+    FOBT.color('CadetBlue1')
+    FOBT.write("KG", align="left", font=("Courier", 16, "normal"))
 
 
 
 
 
 def Circular_Gauge(X,Y,Size,N):
-    color('White')
-    penup()
-    goto(X,Y)
-    pendown()
-    circle(Size)
+    N1T.color('White')
+    N1T.penup()
+    N1T.goto(X,Y)
+    N1T.pendown()
+    N1T.circle(Size)
 
-    color('MidnightBlue')
-    goto(X-Size/2,Y+Size)
-    pendown()
-    begin_fill()
-    goto(X-Size/2,Y+Size)
-    goto(X+Size,Y+Size)
-    goto(X+Size,Y-Size/2)
-    goto(X-Size/2,Y-Size/2)
-    goto(X-Size/2,Y+Size)
-    end_fill()
-    color('White')
-    penup()
-    goto(X-Size/3,Y+Size/2)
-    pendown()
-    goto(X+Size,Y+Size/2)
-    goto(X+Size,Y)
-    goto(X-Size/3,Y)
-    goto(X-Size/3,Y+Size/2)
-    color('chartreuse')
-    penup()
-    goto(X,Y)
-    write(N, align="left", font=("Courier", 16, "normal"))
+    N1T.color('MidnightBlue')
+    N1T.goto(X-Size/2,Y+Size)
+    N1T.pendown()
+    N1T.begin_fill()
+    N1T.goto(X-Size/2,Y+Size)
+    N1T.goto(X+Size,Y+Size)
+    N1T.goto(X+Size,Y-Size/2)
+    N1T.goto(X-Size/2,Y-Size/2)
+    N1T.goto(X-Size/2,Y+Size)
+    N1T.end_fill()
+    N1T.color('White')
+    N1T.penup()
+    N1T.goto(X-Size/3,Y+Size/2)
+    N1T.pendown()
+    N1T.goto(X+Size,Y+Size/2)
+    N1T.goto(X+Size,Y)
+    N1T.goto(X-Size/3,Y)
+    N1T.goto(X-Size/3,Y+Size/2)
+    N1T.color('chartreuse')
+    N1T.penup()
+    N1T.goto(X,Y)
+    N1T.write(N, align="left", font=("Courier", 16, "normal"))
 
 
 
 def EGT_Gauge(X,Y,Size,N):
-    color('White')
-    penup()
-    goto(X,Y)
-    pendown()
-    circle(Size)
-    penup()
+    EGTT.color('White')
+    EGTT.penup()
+    EGTT.goto(X,Y)
+    EGTT.pendown()
+    EGTT.circle(Size)
+    EGTT.penup()
     
-    color('MidnightBlue')
-    goto(X-Size,Y+Size)
-    pendown()
-    begin_fill()
-    goto(X-Size,Y+Size)
-    goto(X+Size,Y+Size)
-    goto(X+Size,Y-Size)
-    goto(X-Size,Y-Size)
-    goto(X-Size,Y+Size)
-    end_fill()
-    color ('white')
-    penup()
-    goto(X+Size/2,Y+Size)
-    pendown()
-    goto(X+Size/2,Y+Size)
-    goto(X+Size/2,Y+Size/2)
-    goto(X-Size/2,Y+Size/2)
-    goto(X-Size/2,Y+Size)
-    goto(X+Size/2,Y+Size)
+    EGTT.color('MidnightBlue')
+    EGTT.goto(X-Size,Y+Size)
+    EGTT.pendown()
+    EGTT.begin_fill()
+    EGTT.goto(X-Size,Y+Size)
+    EGTT.goto(X+Size,Y+Size)
+    EGTT.goto(X+Size,Y-Size)
+    EGTT.goto(X-Size,Y-Size)
+    EGTT.goto(X-Size,Y+Size)
+    EGTT.end_fill()
+    EGTT.color ('white')
+    EGTT.penup()
+    EGTT.goto(X+Size/2,Y+Size)
+    EGTT.pendown()
+    EGTT.goto(X+Size/2,Y+Size)
+    EGTT.goto(X+Size/2,Y+Size/2)
+    EGTT.goto(X-Size/2,Y+Size/2)
+    EGTT.goto(X-Size/2,Y+Size)
+    EGTT.goto(X+Size/2,Y+Size)
 
-    color('chartreuse')
-    penup()
-    goto(X+Size/2,Y+Size/2)
-    write(N, align="right", font=("Courier", 16, "normal"))
+    EGTT.color('chartreuse')
+    EGTT.penup()
+    EGTT.goto(X+Size/2,Y+Size/2)
+    EGTT.write(N, align="right", font=("Courier", 16, "normal"))
 
 
 
@@ -232,76 +240,71 @@ def EGT_Gauge(X,Y,Size,N):
 
 
 def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    penup()
-    goto(X,Y)
-    color('chartreuse')
-    setheading(210-(Angle*2.1))
-    pendown()
-    forward(Size)
-    setheading(0)
+    N1AT.penup()
+    N1AT.goto(X,Y)
+    N1AT.color('chartreuse')
+    N1AT.setheading(210-(Angle*2.1))
+    N1AT.pendown()
+    N1AT.forward(Size)
+    N1AT.setheading(0)
 
 def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    penup()
-    goto(X,Y)
-    color('chartreuse')
-    setheading(210-(Angle*2.1))
-    penup()
-    forward(2*Size/3)
-    pendown()
-    forward(Size/2)
-    setheading(0)
+    EGTAT.penup()
+    EGTAT.goto(X,Y)
+    EGTAT.color('chartreuse')
+    EGTAT.setheading(210-(Angle*2.1))
+    EGTAT.penup()
+    EGTAT.forward(2*Size/3)
+    EGTAT.pendown()
+    EGTAT.forward(Size/2)
+    EGTAT.setheading(0)
 
 
 
 def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    penup()
-    goto(X,Y)
-    color('CadetBlue1')
-    setheading(210-(Angle*2.1))
-    forward(Size)
-    right(90)
-    pendown()
-    circle(4)
-    setheading(0)
-    penup()
+    TROT.penup()
+    TROT.goto(X,Y)
+    TROT.color('CadetBlue1')
+    TROT.setheading(210-(Angle*2.1))
+    TROT.forward(Size)
+    TROT.right(90)
+    TROT.pendown()
+    TROT.circle(4)
+    TROT.setheading(0)
+    TROT.penup()
 
 
 
 def Warn (N,Text,Color):
-    color(Color)
-    penup()
-    goto(100,-110+(-N*15))
-    pendown()
-    write(Text, align="left", font=("Courier", 16, "normal"))
+    MEMOT.color(Color)
+    MEMOT.penup()
+    MEMOT.goto(100,-110+(-N*15))
+    MEMOT.pendown()
+    MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
 
 def POST_MEMO(N,Text,Color):
-    color(Color)
-    penup()
-    goto(-80,-110+(-N*15))
-    pendown()
-    write(Text, align="left", font=("Courier", 16, "normal"))
+    MEMOT.color(Color)
+    MEMOT.penup()
+    MEMOT.goto(-80,-110+(-N*15))
+    MEMOT.pendown()
+    MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
 
 def PRE_MEMO(N,Text,Color):
-    color(Color)
-    penup()
-    goto(-240,-110+(-N*15))
-    pendown()
-    write(Text, align="left", font=("Courier", 16, "underline"))
+    MEMOT.color(Color)
+    MEMOT.penup()
+    MEMOT.goto(-240,-110+(-N*15))
+    MEMOT.pendown()
+    MEMOT.write(Text, align="left", font=("Courier", 16, "underline"))
 
 def MEMO(N,Text,Color):
-    color(Color)
-    penup()
-    goto(-200,-110+(-N*15))
-    pendown()
-    write(Text, align="left", font=("Courier", 16, "normal"))
+    MEMOT.color(Color)
+    MEMOT.penup()
+    MEMOT.goto(-200,-110+(-N*15))
+    MEMOT.pendown()
+    MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
-
-def Start_Engine(N1,N2,EGT,E_State):
-    
-
-    return N1,N2,EGT,E_State
 
 
 
@@ -384,16 +387,16 @@ def Control():
             ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
 
         if keyboard.is_pressed('k'):
-                    Throttle_L-=1
-                    ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            Throttle_L-=1
+            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
 
         if keyboard.is_pressed('o'):
             Throttle_R+=1
             ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
 
         if keyboard.is_pressed('l'):
-                    Throttle_R-=1
-                    ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            Throttle_R-=1
+            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
             
         if Throttle_L>N1_L:
             if EL_State == 1 :
@@ -442,13 +445,23 @@ def Control():
              
             
             
-                
+def update_N1(N1_L,N1_R):
+    pass                
 
-        
+def update_Throttle(Throttle_L,Throttle_R):
+    pass                 
 
+def update_EGT(EGT_L,EGT_R):
+    pass          
 
+def update_FOB(FOB_N):
+    pass          
 
+def update_FF(FF_L,FF_R):
+    pass          
 
+def update_N2(N2_L,N2_R):
+    pass          
 
 
 def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
