@@ -446,22 +446,56 @@ def Control():
             
             
 def update_N1(N1_L,N1_R):
-    pass                
+    N1T.clear()
+
+    Circular_Gauge(-100,140,40,N1_L)
+
+    Circular_Gauge(100,140,40,N1_R)
+
+def update_N1_Arrow(N1_L,N1_R):
+    N1AT.clear()
+    Arrow(-100,180,40,N1_L) 
+    Arrow(100,180,40,N1_R)
+                    
 
 def update_Throttle(Throttle_L,Throttle_R):
-    pass                 
+    TROT.clear()
+    Throttle_ring(-100,180,40,Throttle_L)
+    Throttle_ring(100,180,40,Throttle_R)  
+
 
 def update_EGT(EGT_L,EGT_R):
-    pass          
+    EGTT.clear()
+    EGT_Gauge(-100,40,40,EGT_L)     # size to fit size from gauge and y= y_gauge + size_gauge
+    EGT_Gauge(100,40,40,EGT_R)
+
+
+def update_EGT_Arrow(EGT_L,EGT_R):
+    EGTAT.clear()
+    EGT_Arrow(-100,80,40,EGT_L/15)           #max EGT is 1500 so /15 = 100
+    EGT_Arrow(100,80,40,EGT_R/15)
+
 
 def update_FOB(FOB_N):
-    pass          
+    FOBT.clear()
+    FOB(FOB_N)          
 
 def update_FF(FF_L,FF_R):
-    pass          
+    FFT.clear()
+    FuelFlow_Left(FF_L)
+    FuelFlow_Right(FF_R)          
 
 def update_N2(N2_L,N2_R):
-    pass          
+    N2T.clear()
+    N2_Left(N2_L)
+    N2_Right(N2_R)         
+
+def update_MEMO(Indx,Text,Color):       #NEED to be remade
+    MEMOT.clear()
+    PRE_MEMO(1,"T.O",'chartreuse')
+    MEMO(1,"FLAPS",'chartreuse')
+    MEMO(2,"T.O CONFIG",'chartreuse')
+    POST_MEMO(2,"CHECK",'CadetBlue1')        
 
 
 def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
@@ -471,37 +505,25 @@ def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
     tracer(0,0)
     start()
 
-    Circular_Gauge(-100,140,40,N1_L)
-    Arrow(-100,180,40,N1_L)                # size to fit size from gauge and y= y_gauge + size_gauge
-    Throttle_ring(-100,180,40,Throttle_L)  
 
-    Circular_Gauge(100,140,40,N1_R)
-    Arrow(100,180,40,N1_R)
-    Throttle_ring(100,180,40,Throttle_R)
 
-    EGT_Gauge(-100,40,40,EGT_L)
-    EGT_Arrow(-100,80,40,EGT_L/15)       #max EGT is 1500 so /15 = 100
+    
+          
 
-    EGT_Gauge(100,40,40,EGT_R)
-    EGT_Arrow(100,80,40,EGT_R/15)
+    
+    
 
 
 
 
     default_screen()
 
-    FOB(FOB_N)
 
-    FuelFlow_Left(FF_L)
-    FuelFlow_Right(FF_R)
+    
 
-    PRE_MEMO(1,"T.O",'chartreuse')
-    MEMO(1,"FLAPS",'chartreuse')
-    MEMO(2,"T.O CONFIG",'chartreuse')
-    POST_MEMO(2,"CHECK",'CadetBlue1')
+    
 
-    N2_Left(N2_L)
-    N2_Right(N2_R)
+    
 
     hideturtle()
     tracer(1,0)

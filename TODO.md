@@ -4,3 +4,4 @@
 - [ ] Button for Random MEMO messages
 - [ ] Flaps Button
 - [ ] Add Better EGT and N2 logic after N1:20%
+- [ ] Need to remake Update_Memo()
