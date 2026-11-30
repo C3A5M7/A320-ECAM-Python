@@ -3,6 +3,13 @@ import keyboard
 from time import *
 
 
+#Color Used    
+#Green - 'chartreuse'
+#Light Blue - 'CadetBlue1'
+#Dark Blue - 'MidnightBlue'
+#White - 'White'
+#Orange - 'DarkOrange'
+
 def start():
     bgcolor('MidnightBlue')
     color('chartreuse')
@@ -324,7 +331,7 @@ MEMO(1,"FLAPS",'chartreuse')
 MEMO(2,"T.O CONFIG",'chartreuse')
 POST_MEMO(2,"CHECK",'CadetBlue1')
 
-Warn(1,"PARK BRK",'CadetBlue1')
+Warn(1,"PARK BRK",'DarkOrange')
 
 N2_Left(85.6)
 N2_Right(89.2)
@@ -337,8 +344,13 @@ sleep(10)
 
 def Control():
 
+
+
     N1_L=0
     N1_R=0
+
+    Throttle_L=0
+    Throttle_R=0
 
     EGT_L=0
     EGT_R=0
@@ -350,6 +362,19 @@ def Control():
     FF_R=0
 
     FOB_N=0
+
+    Pre_memo_text=''
+    Pre_memo_Index=1
+
+    Memo_text=''
+    Memo_Index=1
+
+    Post_memo_text=''
+    Post_memo_Index=1
+
+
+    Warn_text=''
+    Warn_Index=1
 
 
 
@@ -363,32 +388,37 @@ def Control():
     tracer(0,0)
     start()
 
-    Circular_Gauge(-100,140,40,50.0)
-    Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
-    Throttle_ring(-100,180,40,50)  
+    Circular_Gauge(-100,140,40,N1_L)
+    Arrow(-100,180,40,N1_L)                # size to fit size from gauge and y= y_gauge + size_gauge
+    Throttle_ring(-100,180,40,Throttle_L)  
 
-    Circular_Gauge(100,140,40,12.6)
-    Arrow(100,180,40,10)
-    Throttle_ring(100,180,40,10)
+    Circular_Gauge(100,140,40,N1_R)
+    Arrow(100,180,40,N1_R)
+    Throttle_ring(100,180,40,Throttle_R)
 
-    EGT_Gauge(100,40,40,450)
-    EGT_Arrow(100,80,40,33)
-    EGT_Gauge(-100,40,40,590)
-    EGT_Arrow(-100,80,40,45)
+    EGT_Gauge(100,40,40,EGT_L)
+    EGT_Arrow(100,80,40,EGT_L/15)       #max EGT is 1500 so /15 = 100
+
+    EGT_Gauge(-100,40,40,EGT_R)
+    EGT_Arrow(-100,80,40,EGT_R/15)
 
 
 
 
     default_screen()
-    FOB(35000)
-    FuelFlow_Left(1200)
-    FuelFlow_Right(1260)
+
+    FOB(FOB_N)
+
+    FuelFlow_Left(FF_L)
+    FuelFlow_Right(FF_R)
+
     PRE_MEMO(1,"T.O",'chartreuse')
     MEMO(1,"FLAPS",'chartreuse')
     MEMO(2,"T.O CONFIG",'chartreuse')
     POST_MEMO(2,"CHECK",'CadetBlue1')
 
-    N2_Left(85.6)
-    N2_Right(89.2)
+    N2_Left(N2_L)
+    N2_Right(N2_R)
+
     hideturtle()
     tracer(1,0)
