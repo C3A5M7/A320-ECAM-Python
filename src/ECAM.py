@@ -233,6 +233,17 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     forward(Size)
     setheading(0)
 
+def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+    penup()
+    goto(X,Y)
+    color('chartreuse')
+    setheading(210-(Angle*2.1))
+    penup()
+    forward(2*Size/3)
+    pendown()
+    forward(Size/2)
+    setheading(0)
+
 
 
 def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
@@ -288,7 +299,9 @@ Arrow(100,180,40,10)
 Throttle_ring(100,180,40,10)
 
 EGT_Gauge(100,40,40,450)
+EGT_Arrow(100,80,40,33)
 EGT_Gauge(-100,40,40,590)
+EGT_Arrow(-100,80,40,45)
 
 
 
