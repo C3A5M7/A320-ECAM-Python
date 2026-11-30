@@ -259,6 +259,15 @@ def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 de
     penup()
 
 
+
+def Warn (N,Text,Color):
+    color(Color)
+    penup()
+    goto(100,-110+(-N*15))
+    pendown()
+    write(Text, align="left", font=("Courier", 16, "normal"))
+
+
 def POST_MEMO(N,Text,Color):
     color(Color)
     penup()
@@ -315,6 +324,8 @@ MEMO(1,"FLAPS",'chartreuse')
 MEMO(2,"T.O CONFIG",'chartreuse')
 POST_MEMO(2,"CHECK",'CadetBlue1')
 
+Warn(1,"PARK BRK",'CadetBlue1')
+
 N2_Left(85.6)
 N2_Right(89.2)
 hideturtle()
@@ -324,3 +335,60 @@ sleep(10)
 
 
 
+def Control():
+
+    N1_L=0
+    N1_R=0
+
+    EGT_L=0
+    EGT_R=0
+
+    N2_L=0
+    N2_R=0
+
+    FF_L=0
+    FF_R=0
+
+    FOB_N=0
+
+
+
+
+
+
+
+
+
+    speed(0)
+    tracer(0,0)
+    start()
+
+    Circular_Gauge(-100,140,40,50.0)
+    Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
+    Throttle_ring(-100,180,40,50)  
+
+    Circular_Gauge(100,140,40,12.6)
+    Arrow(100,180,40,10)
+    Throttle_ring(100,180,40,10)
+
+    EGT_Gauge(100,40,40,450)
+    EGT_Arrow(100,80,40,33)
+    EGT_Gauge(-100,40,40,590)
+    EGT_Arrow(-100,80,40,45)
+
+
+
+
+    default_screen()
+    FOB(35000)
+    FuelFlow_Left(1200)
+    FuelFlow_Right(1260)
+    PRE_MEMO(1,"T.O",'chartreuse')
+    MEMO(1,"FLAPS",'chartreuse')
+    MEMO(2,"T.O CONFIG",'chartreuse')
+    POST_MEMO(2,"CHECK",'CadetBlue1')
+
+    N2_Left(85.6)
+    N2_Right(89.2)
+    hideturtle()
+    tracer(1,0)
