@@ -154,7 +154,7 @@ def FOB(N):
 
 
 
-def Circular_Gauge(X,Y,Size):
+def Circular_Gauge(X,Y,Size,N):
     color('White')
     penup()
     goto(X,Y)
@@ -171,7 +171,15 @@ def Circular_Gauge(X,Y,Size):
     goto(X-Size/2,Y-Size/2)
     goto(X-Size/2,Y+Size)
     end_fill()
-    penup()   
+    color('White')
+    penup()
+    goto(X-Size/3,Y+Size/2)
+    pendown()
+    goto(X+Size,Y+Size/2)
+    goto(X+Size,Y)
+    goto(X-Size/3,Y)
+    goto(X-Size/3,Y+Size/2)
+
 
 
 def EGT_Gauge(X,Y,Size):
@@ -254,11 +262,11 @@ speed(0)
 tracer(0,0)
 start()
 
-Circular_Gauge(-100,140,40)
+Circular_Gauge(-100,140,40,50)
 Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
 Throttle_ring(-100,180,40,50)  
 
-Circular_Gauge(100,140,40)
+Circular_Gauge(100,140,40,10)
 Arrow(100,180,40,10)
 Throttle_ring(100,180,40,10)
 
