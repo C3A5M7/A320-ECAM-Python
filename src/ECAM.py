@@ -179,10 +179,14 @@ def Circular_Gauge(X,Y,Size,N):
     goto(X+Size,Y)
     goto(X-Size/3,Y)
     goto(X-Size/3,Y+Size/2)
+    color('chartreuse')
+    penup()
+    goto(X,Y)
+    write(N, align="left", font=("Courier", 16, "normal"))
 
 
 
-def EGT_Gauge(X,Y,Size):
+def EGT_Gauge(X,Y,Size,N):
     color('White')
     penup()
     goto(X,Y)
@@ -200,7 +204,20 @@ def EGT_Gauge(X,Y,Size):
     goto(X-Size,Y-Size)
     goto(X-Size,Y+Size)
     end_fill()
+    color ('white')
     penup()
+    goto(X+Size/2,Y+Size)
+    pendown()
+    goto(X+Size/2,Y+Size)
+    goto(X+Size/2,Y+Size/2)
+    goto(X-Size/2,Y+Size/2)
+    goto(X-Size/2,Y+Size)
+    goto(X+Size/2,Y+Size)
+
+    color('chartreuse')
+    penup()
+    goto(X+Size/2,Y+Size/2)
+    write(N, align="right", font=("Courier", 16, "normal"))
 
 
 
@@ -262,16 +279,16 @@ speed(0)
 tracer(0,0)
 start()
 
-Circular_Gauge(-100,140,40,50)
+Circular_Gauge(-100,140,40,50.0)
 Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
 Throttle_ring(-100,180,40,50)  
 
-Circular_Gauge(100,140,40,10)
+Circular_Gauge(100,140,40,12.6)
 Arrow(100,180,40,10)
 Throttle_ring(100,180,40,10)
 
-EGT_Gauge(100,40,40)
-EGT_Gauge(-100,40,40)
+EGT_Gauge(100,40,40,450)
+EGT_Gauge(-100,40,40,590)
 
 
 
