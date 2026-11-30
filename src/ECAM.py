@@ -97,7 +97,7 @@ def default_screen():
 def N2_Left(N):
     color('chartreuse')
     penup()
-    goto(100,15)
+    goto(-100,15)
     pendown()
     write(N, align="center", font=("Courier", 16, "normal"))
     penup()
@@ -107,7 +107,7 @@ def N2_Left(N):
 def N2_Right(N):
     color('chartreuse')
     penup()
-    goto(-100,15)
+    goto(100,15)
     pendown()
     write(N, align="center", font=("Courier", 16, "normal"))
     penup()
@@ -298,6 +298,171 @@ def MEMO(N,Text,Color):
     write(Text, align="left", font=("Courier", 16, "normal"))
 
 
+def Start_Engine(N1,N2,EGT,E_State):
+    
+
+    return N1,N2,EGT,E_State
+
+
+
+
+
+def Control():
+    exit = 0
+    EL_State=0
+    ER_State=0
+
+    N1_L=0
+    N1_R=0
+
+    Throttle_L=0
+    Throttle_R=0
+
+    EGT_L=0
+    EGT_R=0
+
+    N2_L=0
+    N2_R=0
+
+    FF_L=0
+    FF_R=0
+
+    FOB_N=0
+
+    Pre_memo_text=''
+    Pre_memo_Index=1
+
+    Memo_text=''
+    Memo_Index=1
+
+    Post_memo_text=''
+    Post_memo_Index=1
+
+
+    Warn_text=''
+    Warn_Index=1
+
+    while exit == 0 :
+        if keyboard.is_pressed('m'):
+            exit = 1
+
+
+
+        if keyboard.is_pressed('a'):
+            if EL_State == 0 :
+                for i in range (200):
+                    sleep(0.5-i/400)
+                    N1_L+=0.1
+                    N2_L+=0.3
+                    EGT_L+=2
+                    N1_L=round(N1_L,1)
+                    N2_L=round(N2_L,1)
+                    EGT_L=round(EGT_L,0)
+
+                    ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+                    
+                EL_State = 1
+
+
+        if keyboard.is_pressed('z'):
+                    if ER_State == 0 :
+                        for i in range (200):
+                            sleep(0.5-i/400)
+                            N1_R+=0.1
+                            N2_R+=0.3
+                            EGT_R+=2
+                            N1_R=round(N1_R,1)
+                            N2_R=round(N2_R,1)
+                            EGT_R=round(EGT_R,0)
+        
+                            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+                            
+                        ER_State = 1
+
+        if keyboard.is_pressed('i'):
+            Throttle_L+=1
+            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+
+        if keyboard.is_pressed('k'):
+                    Throttle_L-=1
+                    ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+
+        if keyboard.is_pressed('o'):
+            Throttle_R+=1
+            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+
+        if keyboard.is_pressed('l'):
+                    Throttle_R-=1
+                    ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            
+            
+            
+            
+            
+                
+
+        
+
+
+
+
+
+
+def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
+
+    clear()
+    speed(0)
+    tracer(0,0)
+    start()
+
+    Circular_Gauge(-100,140,40,N1_L)
+    Arrow(-100,180,40,N1_L)                # size to fit size from gauge and y= y_gauge + size_gauge
+    Throttle_ring(-100,180,40,Throttle_L)  
+
+    Circular_Gauge(100,140,40,N1_R)
+    Arrow(100,180,40,N1_R)
+    Throttle_ring(100,180,40,Throttle_R)
+
+    EGT_Gauge(-100,40,40,EGT_L)
+    EGT_Arrow(-100,80,40,EGT_L/15)       #max EGT is 1500 so /15 = 100
+
+    EGT_Gauge(100,40,40,EGT_R)
+    EGT_Arrow(100,80,40,EGT_R/15)
+
+
+
+
+    default_screen()
+
+    FOB(FOB_N)
+
+    FuelFlow_Left(FF_L)
+    FuelFlow_Right(FF_R)
+
+    PRE_MEMO(1,"T.O",'chartreuse')
+    MEMO(1,"FLAPS",'chartreuse')
+    MEMO(2,"T.O CONFIG",'chartreuse')
+    POST_MEMO(2,"CHECK",'CadetBlue1')
+
+    N2_Left(N2_L)
+    N2_Right(N2_R)
+
+    hideturtle()
+    tracer(1,0)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 screen = Screen()
@@ -336,89 +501,10 @@ Warn(1,"PARK BRK",'DarkOrange')
 N2_Left(85.6)
 N2_Right(89.2)
 hideturtle()
+Control()
 tracer(1,0)
 sleep(10)
 
 
 
 
-def Control():
-
-
-
-    N1_L=0
-    N1_R=0
-
-    Throttle_L=0
-    Throttle_R=0
-
-    EGT_L=0
-    EGT_R=0
-
-    N2_L=0
-    N2_R=0
-
-    FF_L=0
-    FF_R=0
-
-    FOB_N=0
-
-    Pre_memo_text=''
-    Pre_memo_Index=1
-
-    Memo_text=''
-    Memo_Index=1
-
-    Post_memo_text=''
-    Post_memo_Index=1
-
-
-    Warn_text=''
-    Warn_Index=1
-
-
-
-
-
-
-
-
-
-    speed(0)
-    tracer(0,0)
-    start()
-
-    Circular_Gauge(-100,140,40,N1_L)
-    Arrow(-100,180,40,N1_L)                # size to fit size from gauge and y= y_gauge + size_gauge
-    Throttle_ring(-100,180,40,Throttle_L)  
-
-    Circular_Gauge(100,140,40,N1_R)
-    Arrow(100,180,40,N1_R)
-    Throttle_ring(100,180,40,Throttle_R)
-
-    EGT_Gauge(100,40,40,EGT_L)
-    EGT_Arrow(100,80,40,EGT_L/15)       #max EGT is 1500 so /15 = 100
-
-    EGT_Gauge(-100,40,40,EGT_R)
-    EGT_Arrow(-100,80,40,EGT_R/15)
-
-
-
-
-    default_screen()
-
-    FOB(FOB_N)
-
-    FuelFlow_Left(FF_L)
-    FuelFlow_Right(FF_R)
-
-    PRE_MEMO(1,"T.O",'chartreuse')
-    MEMO(1,"FLAPS",'chartreuse')
-    MEMO(2,"T.O CONFIG",'chartreuse')
-    POST_MEMO(2,"CHECK",'CadetBlue1')
-
-    N2_Left(N2_L)
-    N2_Right(N2_R)
-
-    hideturtle()
-    tracer(1,0)
