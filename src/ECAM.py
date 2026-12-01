@@ -20,6 +20,15 @@ EGTAT.speed(0)
 FFT.speed(0)
 FOBT.speed(0)
 MEMOT.speed(0)
+N1T.hideturtle()
+N1AT.hideturtle()
+TROT.hideturtle()
+N2T.hideturtle()
+EGTT.hideturtle()
+EGTAT.hideturtle()
+FFT.hideturtle()
+FOBT.hideturtle()
+MEMOT.hideturtle()
 
 #Color Used    
 #Green - 'chartreuse'
@@ -66,7 +75,7 @@ def default_screen():
     penup()
     goto(0,80)
     pendown()
-    write("%", align="center", font=("Courier", 16, "normal"))
+    write("°C", align="center", font=("Courier", 16, "normal"))
 
     color('White')
     penup()
@@ -281,16 +290,16 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
 
 
 def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-
-    EGTAT.penup()
-    EGTAT.goto(X,Y)
-    EGTAT.color('chartreuse')
-    EGTAT.setheading(210-(Angle*2.1))
-    EGTAT.penup()
-    EGTAT.forward(2*Size/3)
-    EGTAT.pendown()
-    EGTAT.forward(Size/2)
-    EGTAT.setheading(0)
+    if Angle > 13:
+        EGTAT.penup()
+        EGTAT.goto(X,Y)
+        EGTAT.color('chartreuse')
+        EGTAT.setheading(210-(Angle*2.1))
+        EGTAT.penup()
+        EGTAT.forward(2*Size/3)
+        EGTAT.pendown()
+        EGTAT.forward(Size/2)
+        EGTAT.setheading(0)
 
 
 
@@ -381,6 +390,8 @@ def Control():
     Warn_Index=1
 
     while exit == 0 :
+
+
    
         if keyboard.is_pressed('m'):
             exit = 1
@@ -520,8 +531,35 @@ def Control():
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
                 tracer(1,0)
+        
+        if Throttle_L<20:
+            tracer(0,0)
+            Throttle_L=20
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
 
-    tracer(1,0)
+        elif Throttle_L>99:
+            tracer(0,0)
+            Throttle_L=99
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
+
+        if Throttle_R<20:
+            tracer(0,0)
+            Throttle_R=20
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
+
+        elif Throttle_R>99:
+            tracer(0,0)
+            Throttle_R=99
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
+            
+            
+
+
+    
 
 
 
@@ -530,20 +568,15 @@ def Control():
 
              
             
-            
-            
-def update_N1_Gauge(N1_L,N1_R,):
-    N1T.clear()
 
-    Circular_Gauge(-100,140,40,N1_L)
-
-    Circular_Gauge(100,140,40,N1_R)
 
 def update_N1_Text(N1_L,N1_R,):
     N1T.clear()
 
+    Circular_Gauge(-100,140,40)
     Circular_Gauge_text(-100,140,40,N1_L)
 
+    Circular_Gauge(100,140,40)
     Circular_Gauge_text(100,140,40,N1_R)
 
 
@@ -585,12 +618,14 @@ def update_N2(N2_L,N2_R):
     N2_Left(N2_L)
     N2_Right(N2_R)         
 
-def update_MEMO(Indx,Text,Color):       #NEED to be remade
+def update_MEMO(Indx,Text,Color,choice):       #NEED to be remade
     MEMOT.clear()
-    PRE_MEMO(1,"T.O",'chartreuse')
-    MEMO(1,"FLAPS",'chartreuse')
-    MEMO(2,"T.O CONFIG",'chartreuse')
-    POST_MEMO(2,"CHECK",'CadetBlue1')        
+    if choice == 1:
+        PRE_MEMO(Indx,Text,Color)
+    elif choice == 2:
+        MEMO(Indx,Text,Color)
+    else :
+        POST_MEMO(Indx,Text,Color)     
 
 
 def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
@@ -644,39 +679,39 @@ speed(0)
 
 start()
 
-Circular_Gauge(-100,140,40,)
-Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
-Throttle_ring(-100,180,40,50)  
+Circular_Gauge(-100,140,40)
+Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
+Throttle_ring(-100,180,40,20)  
 
-Circular_Gauge(100,140,40,)
-Arrow(100,180,40,10)
-Throttle_ring(100,180,40,10)
+Circular_Gauge(100,140,40)
+Arrow(100,180,40,0)
+Throttle_ring(100,180,40,20)
 
-EGT_Gauge(100,40,40,450)
-EGT_Arrow(100,80,40,33)
-EGT_Gauge(-100,40,40,590)
-EGT_Arrow(-100,80,40,45)
+EGT_Gauge(100,40,40,0)
+EGT_Arrow(100,80,40,0)
+EGT_Gauge(-100,40,40,0)
+EGT_Arrow(-100,80,40,0)
 
 
 
 
 default_screen()
 FOB(35000)
-FuelFlow_Left(1200)
-FuelFlow_Right(1260)
-PRE_MEMO(1,"T.O",'chartreuse')
-MEMO(1,"FLAPS",'chartreuse')
-MEMO(2,"T.O CONFIG",'chartreuse')
-POST_MEMO(2,"CHECK",'CadetBlue1')
+FuelFlow_Left(0)
+FuelFlow_Right(0)
+#PRE_MEMO(1,"T.O",'chartreuse')
+#MEMO(1,"FLAPS",'chartreuse')
+#MEMO(2,"T.O CONFIG",'chartreuse')
+#POST_MEMO(2,"CHECK",'CadetBlue1')
 
 Warn(1,"PARK BRK",'DarkOrange')
 
-N2_Left(85.6)
-N2_Right(89.2)
+N2_Left(0)
+N2_Right(0)
 hideturtle()
 Control()
 
-sleep(10)
+
 
 
 
