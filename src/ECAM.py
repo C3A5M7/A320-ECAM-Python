@@ -118,7 +118,7 @@ def N2_Left(N):
     N2T.penup()
     N2T.goto(-100,15)
     N2T.pendown()
-    N2T.write(N, align="center", font=("Courier", 16, "normal"))
+    N2T.write(N, align="left", font=("Courier", 16, "normal"))
     N2T.penup()
 
 
@@ -130,7 +130,7 @@ def N2_Right(N):
     N2T.penup()
     N2T.goto(100,15)
     N2T.pendown()
-    N2T.write(N, align="center", font=("Courier", 16, "normal"))
+    N2T.write(N, align="left", font=("Courier", 16, "normal"))
     N2T.penup()
 
 
@@ -458,10 +458,10 @@ def Control():
             if EL_State == 1 :
                 tracer(0,0)
                 N1_L+=0.1
-                EGT_L+=2
-                N2_L+=0.3
+                EGT_L+=1
+                N2_L+=0.05
                 N1_L=round(N1_L,1)
-                N2_L=round(N2_L,1)
+                N2_L=round(N2_L,2)
                 EGT_L=round(EGT_L,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
@@ -475,10 +475,10 @@ def Control():
             if EL_State == 1 :
                 tracer(0,0)
                 N1_L-=0.1
-                EGT_L-=2
-                N2_L-=0.3
+                EGT_L-=1
+                N2_L-=0.05
                 N1_L=round(N1_L,1)
-                N2_L=round(N2_L,1)
+                N2_L=round(N2_L,2)
                 EGT_L=round(EGT_L,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
@@ -492,10 +492,10 @@ def Control():
             if ER_State == 1 :
                 tracer(0,0)
                 N1_R+=0.1
-                EGT_R+=2
-                N2_R+=0.3
+                EGT_R+=1
+                N2_R+=0.05
                 N1_R=round(N1_R,1)
-                N2_R=round(N2_R,1)
+                N2_R=round(N2_R,2)
                 EGT_R=round(EGT_R,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
@@ -509,10 +509,10 @@ def Control():
             if ER_State == 1 :
                 tracer(0,0)
                 N1_R-=0.1
-                EGT_R-=2
-                N2_R-=0.3
+                EGT_R-=1
+                N2_R-=0.05
                 N1_R=round(N1_R,1)
-                N2_R=round(N2_R,1)
+                N2_R=round(N2_R,2)
                 EGT_R=round(EGT_R,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
