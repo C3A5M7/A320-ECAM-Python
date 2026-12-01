@@ -412,6 +412,7 @@ def Control():
         if keyboard.is_pressed('z'):
                     if ER_State == 0 :
                         for i in range (200):
+                            tracer(0,0)
                             sleep(0.25-i/800)
                             N1_R+=0.1
                             N2_R+=0.3
@@ -425,27 +426,37 @@ def Control():
                             update_EGT(EGT_L,EGT_R)
                             update_EGT_Arrow(EGT_L,EGT_R)
                             update_N2(N2_L,N2_R)
+                            tracer(1,0)
             
                         ER_State = 1
 
         if keyboard.is_pressed('i'):
             Throttle_L+=1
-            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            tracer(0,0)
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
 
         if keyboard.is_pressed('k'):
             Throttle_L-=1
-            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            tracer(0,0)
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
 
         if keyboard.is_pressed('o'):
             Throttle_R+=1
-            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            tracer(0,0)
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
 
         if keyboard.is_pressed('l'):
             Throttle_R-=1
-            ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R)
+            tracer(0,0)
+            update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
             
         if Throttle_L>N1_L:
             if EL_State == 1 :
+                tracer(0,0)
                 N1_L+=0.1
                 EGT_L+=2
                 N2_L+=0.3
@@ -457,10 +468,12 @@ def Control():
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
-                update_Throttle(Throttle_L,Throttle_R)
+                tracer(1,0)
+
 
         if Throttle_L<N1_L:
             if EL_State == 1 :
+                tracer(0,0)
                 N1_L-=0.1
                 EGT_L-=2
                 N2_L-=0.3
@@ -472,10 +485,12 @@ def Control():
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
-                update_Throttle(Throttle_L,Throttle_R)
+                tracer(1,0)
+
 
         if Throttle_R>N1_R:
             if ER_State == 1 :
+                tracer(0,0)
                 N1_R+=0.1
                 EGT_R+=2
                 N2_R+=0.3
@@ -487,10 +502,12 @@ def Control():
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
-                update_Throttle(Throttle_L,Throttle_R)
+                tracer(1,0)
+
 
         if Throttle_R<N1_R:
             if ER_State == 1 :
+                tracer(0,0)
                 N1_R-=0.1
                 EGT_R-=2
                 N2_R-=0.3
@@ -502,7 +519,8 @@ def Control():
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
-                update_Throttle(Throttle_L,Throttle_R)
+                tracer(1,0)
+
     tracer(1,0)
 
 
