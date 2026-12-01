@@ -113,26 +113,26 @@ def default_screen():
 
 
 def N2_Left(N):
-    tracer(0,0)
+
     N2T.color('chartreuse')
     N2T.penup()
     N2T.goto(-100,15)
     N2T.pendown()
     N2T.write(N, align="center", font=("Courier", 16, "normal"))
     N2T.penup()
-    tracer(1,0)
+
 
 
 
 def N2_Right(N):
-    tracer(0,0)
+
     N2T.color('chartreuse')
     N2T.penup()
     N2T.goto(100,15)
     N2T.pendown()
     N2T.write(N, align="center", font=("Courier", 16, "normal"))
     N2T.penup()
-    tracer(1,0)
+
 
 
 
@@ -142,24 +142,24 @@ def N2_Right(N):
 
 
 def FuelFlow_Left(N):
-    tracer(0,0)
+
     FFT.color('chartreuse')
     FFT.penup()
     FFT.goto(-100,-40)
     FFT.pendown()
     FFT.write(N, align="center", font=("Courier", 16, "normal"))
     FFT.penup()
-    tracer(1,0)
+
 
 def FuelFlow_Right(N):
-    tracer(0,0)
+
     FFT.color('chartreuse')
     FFT.penup()
     FFT.goto(100,-40)
     FFT.pendown()
     FFT.write(N, align="center", font=("Courier", 16, "normal"))
     FFT.penup()
-    tracer(1,0)
+
 
 
 
@@ -167,7 +167,7 @@ def FuelFlow_Right(N):
 
 
 def FOB(N):
-    tracer(0,0)
+
     FOBT.color('chartreuse')
     FOBT.penup()
     FOBT.goto(-190,-100)
@@ -183,14 +183,14 @@ def FOB(N):
     FOBT.pendown()
     FOBT.color('CadetBlue1')
     FOBT.write("KG", align="left", font=("Courier", 16, "normal"))
-    tracer(1,0)
 
 
 
 
 
-def Circular_Gauge(X,Y,Size,N):
-    tracer(0,0)
+
+def Circular_Gauge(X,Y,Size):
+
     N1T.color('White')
     N1T.penup()
     N1T.goto(X,Y)
@@ -209,6 +209,12 @@ def Circular_Gauge(X,Y,Size,N):
     N1T.end_fill()
     N1T.color('White')
     N1T.penup()
+
+
+def Circular_Gauge_text (X,Y,Size,N):
+
+    N1T.color('White')
+    N1T.penup()
     N1T.goto(X-Size/3,Y+Size/2)
     N1T.pendown()
     N1T.goto(X+Size,Y+Size/2)
@@ -219,12 +225,12 @@ def Circular_Gauge(X,Y,Size,N):
     N1T.penup()
     N1T.goto(X,Y)
     N1T.write(N, align="left", font=("Courier", 16, "normal"))
-    tracer(1,0)
+
 
 
 
 def EGT_Gauge(X,Y,Size,N):
-    tracer(0,0)
+
     EGTT.color('White')
     EGTT.penup()
     EGTT.goto(X,Y)
@@ -256,7 +262,7 @@ def EGT_Gauge(X,Y,Size,N):
     EGTT.penup()
     EGTT.goto(X+Size/2,Y+Size/2)
     EGTT.write(N, align="right", font=("Courier", 16, "normal"))
-    tracer(1,0)
+
 
 
 
@@ -264,7 +270,7 @@ def EGT_Gauge(X,Y,Size,N):
 
 
 def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    tracer(0,0)
+
     N1AT.penup()
     N1AT.goto(X,Y)
     N1AT.color('chartreuse')
@@ -272,10 +278,10 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     N1AT.pendown()
     N1AT.forward(Size)
     N1AT.setheading(0)
-    tracer(1,0)
+
 
 def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    tracer(0,0)
+
     EGTAT.penup()
     EGTAT.goto(X,Y)
     EGTAT.color('chartreuse')
@@ -285,12 +291,11 @@ def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     EGTAT.pendown()
     EGTAT.forward(Size/2)
     EGTAT.setheading(0)
-    tracer(1,0)
+
 
 
 
 def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
-    tracer(0,0)
     TROT.penup()
     TROT.goto(X,Y)
     TROT.color('CadetBlue1')
@@ -301,7 +306,7 @@ def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 de
     TROT.circle(4)
     TROT.setheading(0)
     TROT.penup()
-    tracer(1,0)
+
 
 
 
@@ -376,6 +381,7 @@ def Control():
     Warn_Index=1
 
     while exit == 0 :
+   
         if keyboard.is_pressed('m'):
             exit = 1
 
@@ -384,7 +390,8 @@ def Control():
         if keyboard.is_pressed('a'):
             if EL_State == 0 :
                 for i in range (200):
-                    sleep(0.5-i/400)
+                    tracer(0,0)
+                    sleep(0.25-i/800)
                     N1_L+=0.1
                     N2_L+=0.3
                     EGT_L+=2
@@ -392,12 +399,12 @@ def Control():
                     N2_L=round(N2_L,1)
                     EGT_L=round(EGT_L,0)
 
-                    update_N1(N1_L,N1_R)
+                    update_N1_Text(N1_L,N1_R)
                     update_N1_Arrow(N1_L,N1_R)
                     update_EGT(EGT_L,EGT_R)
                     update_EGT_Arrow(EGT_L,EGT_R)
                     update_N2(N2_L,N2_R)
-                    update_Throttle(Throttle_L,Throttle_R)
+                    tracer(1,0)
     
                 EL_State = 1
 
@@ -405,7 +412,7 @@ def Control():
         if keyboard.is_pressed('z'):
                     if ER_State == 0 :
                         for i in range (200):
-                            sleep(0.5-i/400)
+                            sleep(0.25-i/800)
                             N1_R+=0.1
                             N2_R+=0.3
                             EGT_R+=2
@@ -413,12 +420,11 @@ def Control():
                             N2_R=round(N2_R,1)
                             EGT_R=round(EGT_R,0)
         
-                            update_N1(N1_L,N1_R)
+                            update_N1_Text(N1_L,N1_R)
                             update_N1_Arrow(N1_L,N1_R)
                             update_EGT(EGT_L,EGT_R)
                             update_EGT_Arrow(EGT_L,EGT_R)
                             update_N2(N2_L,N2_R)
-                            update_Throttle(Throttle_L,Throttle_R)
             
                         ER_State = 1
 
@@ -446,7 +452,7 @@ def Control():
                 N1_L=round(N1_L,1)
                 N2_L=round(N2_L,1)
                 EGT_L=round(EGT_L,0)
-                update_N1(N1_L,N1_R)
+                update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
@@ -461,7 +467,7 @@ def Control():
                 N1_L=round(N1_L,1)
                 N2_L=round(N2_L,1)
                 EGT_L=round(EGT_L,0)
-                update_N1(N1_L,N1_R)
+                update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
@@ -476,7 +482,7 @@ def Control():
                 N1_R=round(N1_R,1)
                 N2_R=round(N2_R,1)
                 EGT_R=round(EGT_R,0)
-                update_N1(N1_L,N1_R)
+                update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
@@ -491,12 +497,13 @@ def Control():
                 N1_R=round(N1_R,1)
                 N2_R=round(N2_R,1)
                 EGT_R=round(EGT_R,0)
-                update_N1(N1_L,N1_R)
+                update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
                 update_Throttle(Throttle_L,Throttle_R)
+    tracer(1,0)
 
 
 
@@ -504,15 +511,23 @@ def Control():
 
 
              
-             
             
             
-def update_N1(N1_L,N1_R,):
+            
+def update_N1_Gauge(N1_L,N1_R,):
     N1T.clear()
 
     Circular_Gauge(-100,140,40,N1_L)
 
     Circular_Gauge(100,140,40,N1_R)
+
+def update_N1_Text(N1_L,N1_R,):
+    N1T.clear()
+
+    Circular_Gauge_text(-100,140,40,N1_L)
+
+    Circular_Gauge_text(100,140,40,N1_R)
+
 
 def update_N1_Arrow(N1_L,N1_R):
     N1AT.clear()
@@ -564,7 +579,7 @@ def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
 
     clear()
     speed(0)
-    tracer(0,0)
+    
     start()
 
 
@@ -608,14 +623,14 @@ def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
 screen = Screen()
 screen.setup(width=500, height=500)
 speed(0)
-tracer(0,0)
+
 start()
 
-Circular_Gauge(-100,140,40,50.0)
+Circular_Gauge(-100,140,40,)
 Arrow(-100,180,40,50)                # size to fit size from gauge and y= y_gauge + size_gauge
 Throttle_ring(-100,180,40,50)  
 
-Circular_Gauge(100,140,40,12.6)
+Circular_Gauge(100,140,40,)
 Arrow(100,180,40,10)
 Throttle_ring(100,180,40,10)
 
@@ -642,7 +657,7 @@ N2_Left(85.6)
 N2_Right(89.2)
 hideturtle()
 Control()
-tracer(1,0)
+
 sleep(10)
 
 
