@@ -400,7 +400,7 @@ def Control():
 
 
         if keyboard.is_pressed('a'):
-            if EL_State == 0 :
+            if EL_State == 0 and FOB_N > 41 :
                 for i in range (200):
                     tracer(0,0)
                     sleep(0.25-i/800)
@@ -425,28 +425,28 @@ def Control():
 
 
         if keyboard.is_pressed('z'):
-                    if ER_State == 0 :
-                        for i in range (200):
-                            tracer(0,0)
-                            sleep(0.25-i/800)
-                            N1_R+=0.1
-                            N2_R+=0.3
-                            EGT_R+=2
-                            FF_R+=2
-                            N1_R=round(N1_R,1)
-                            N2_R=round(N2_R,1)
-                            EGT_R=round(EGT_R,0)
-                            FF_R=round(FF_R,0)
-        
-                            update_N1_Text(N1_L,N1_R)
-                            update_N1_Arrow(N1_L,N1_R)
-                            update_EGT(EGT_L,EGT_R)
-                            update_EGT_Arrow(EGT_L,EGT_R)
-                            update_N2(N2_L,N2_R)
-                            update_FF(FF_L,FF_R)
-                            tracer(1,0)
-            
-                        ER_State = 1
+            if ER_State == 0 and FOB_N > 41 :
+                for i in range (200):
+                    tracer(0,0)
+                    sleep(0.25-i/800)
+                    N1_R+=0.1
+                    N2_R+=0.3
+                    EGT_R+=2
+                    FF_R+=2
+                    N1_R=round(N1_R,1)
+                    N2_R=round(N2_R,1)
+                    EGT_R=round(EGT_R,0)
+                    FF_R=round(FF_R,0)
+
+                    update_N1_Text(N1_L,N1_R)
+                    update_N1_Arrow(N1_L,N1_R)
+                    update_EGT(EGT_L,EGT_R)
+                    update_EGT_Arrow(EGT_L,EGT_R)
+                    update_N2(N2_L,N2_R)
+                    update_FF(FF_L,FF_R)
+                    tracer(1,0)
+    
+                ER_State = 1
 
         if keyboard.is_pressed('i'):
             Throttle_L+=1

@@ -6,3 +6,4 @@
 - [X] Add Better EGT and N2 logic after N1:20%
 - [ ] Need to remake Update_Memo()
 - [X] Turn Eng Off if fuel is very low (FOB = less than 40kg)
+- [X] Unable to turn on engine when fuel is less than 40 kg
