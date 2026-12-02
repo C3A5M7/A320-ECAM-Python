@@ -1,6 +1,7 @@
 from turtle import *
 import keyboard
 from time import *
+from math import *
 
 N1T=Turtle()        #Turtle for N1
 N1AT=Turtle()       #Turtle for N1 Arrow
@@ -374,7 +375,7 @@ def Control():
     FF_L=0
     FF_R=0
 
-    FOB_N=0
+    FOB_N=35000
 
     Pre_memo_text=''
     Pre_memo_Index=1
@@ -573,6 +574,14 @@ def Control():
             Throttle_R=99
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
+
+        if FF_L > 1 or FF_R > 1:
+            tracer(0,0)
+            FOB_N-=(FF_L+FF_R)/216000
+            int(FOB_N)
+            update_FOB(FOB_N)
+            tracer(1,0)
+
             
             
 
