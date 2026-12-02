@@ -406,15 +406,18 @@ def Control():
                     N1_L+=0.1
                     N2_L+=0.3
                     EGT_L+=2
+                    FF_L+=2
                     N1_L=round(N1_L,1)
                     N2_L=round(N2_L,1)
                     EGT_L=round(EGT_L,0)
+                    FF_L=round(FF_L,0)
 
                     update_N1_Text(N1_L,N1_R)
                     update_N1_Arrow(N1_L,N1_R)
                     update_EGT(EGT_L,EGT_R)
                     update_EGT_Arrow(EGT_L,EGT_R)
                     update_N2(N2_L,N2_R)
+                    update_FF(FF_L,FF_R)
                     tracer(1,0)
     
                 EL_State = 1
@@ -428,15 +431,18 @@ def Control():
                             N1_R+=0.1
                             N2_R+=0.3
                             EGT_R+=2
+                            FF_R+=2
                             N1_R=round(N1_R,1)
                             N2_R=round(N2_R,1)
                             EGT_R=round(EGT_R,0)
+                            FF_R=round(FF_R,0)
         
                             update_N1_Text(N1_L,N1_R)
                             update_N1_Arrow(N1_L,N1_R)
                             update_EGT(EGT_L,EGT_R)
                             update_EGT_Arrow(EGT_L,EGT_R)
                             update_N2(N2_L,N2_R)
+                            update_FF(FF_L,FF_R)
                             tracer(1,0)
             
                         ER_State = 1
@@ -471,14 +477,17 @@ def Control():
                 N1_L+=0.1
                 EGT_L+=1
                 N2_L+=0.05
+                FF_L+=3
                 N1_L=round(N1_L,1)
                 N2_L=round(N2_L,2)
                 EGT_L=round(EGT_L,0)
+                FF_L=round(FF_L,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
+                update_FF(FF_L,FF_R)
                 tracer(1,0)
 
 
@@ -488,14 +497,17 @@ def Control():
                 N1_L-=0.1
                 EGT_L-=1
                 N2_L-=0.05
+                FF_L-=3
                 N1_L=round(N1_L,1)
                 N2_L=round(N2_L,2)
                 EGT_L=round(EGT_L,0)
+                FF_L=round(FF_L,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
+                update_FF(FF_L,FF_R)
                 tracer(1,0)
 
 
@@ -505,14 +517,17 @@ def Control():
                 N1_R+=0.1
                 EGT_R+=1
                 N2_R+=0.05
+                FF_R+=3
                 N1_R=round(N1_R,1)
                 N2_R=round(N2_R,2)
                 EGT_R=round(EGT_R,0)
+                FF_R=round(FF_R,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
+                update_FF(FF_L,FF_R)
                 tracer(1,0)
 
 
@@ -522,14 +537,17 @@ def Control():
                 N1_R-=0.1
                 EGT_R-=1
                 N2_R-=0.05
+                FF_R-=3
                 N1_R=round(N1_R,1)
                 N2_R=round(N2_R,2)
                 EGT_R=round(EGT_R,0)
+                FF_R=round(FF_R,0)
                 update_N1_Text(N1_L,N1_R)
                 update_N1_Arrow(N1_L,N1_R)
                 update_EGT(EGT_L,EGT_R)
                 update_EGT_Arrow(EGT_L,EGT_R)
                 update_N2(N2_L,N2_R)
+                update_FF(FF_L,FF_R)
                 tracer(1,0)
         
         if Throttle_L<20:
