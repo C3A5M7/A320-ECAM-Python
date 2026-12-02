@@ -578,8 +578,7 @@ def Control():
         if FF_L > 1 or FF_R > 1:
             tracer(0,0)
             FOB_N-=(FF_L+FF_R)/216000
-            int(FOB_N)
-            update_FOB(FOB_N)
+            update_FOB(trunc(FOB_N))
             tracer(1,0)
 
             
