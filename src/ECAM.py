@@ -417,7 +417,9 @@ def Control():
                     N2_L=round(N2_L,1)
                     EGT_L=round(EGT_L,0)
                     FF_L=round(FF_L,0)
-
+                    FOB_N-=(FF_L+FF_R)/216000
+        
+                    update_FOB(trunc(FOB_N))
                     update_N1_Text(N1_L,N1_R)
                     update_N1_Arrow(N1_L,N1_R)
                     update_EGT(EGT_L,EGT_R)
@@ -442,7 +444,9 @@ def Control():
                     N2_R=round(N2_R,1)
                     EGT_R=round(EGT_R,0)
                     FF_R=round(FF_R,0)
-
+                    FOB_N-=(FF_L+FF_R)/216000
+        
+                    update_FOB(trunc(FOB_N))
                     update_N1_Text(N1_L,N1_R)
                     update_N1_Arrow(N1_L,N1_R)
                     update_EGT(EGT_L,EGT_R)
@@ -457,6 +461,12 @@ def Control():
             Throttle_L+=1
             tracer(0,0)
             update_Throttle(Throttle_L,Throttle_R)
+            tracer(1,0)
+
+        if keyboard.is_pressed('h'):
+            FOB_N+=10
+            tracer(0,0)
+            update_FOB(trunc(FOB_N))
             tracer(1,0)
 
         if keyboard.is_pressed('k'):
@@ -640,9 +650,20 @@ def Control():
             MEMO_List[3]=[1,"LAND ASAP","firebrick1",3]
             tracer(1,0)
 
+        else :
+            tracer(0,0)
+            MEMO_List[1]=[1,"LAND ASAP","firebrick1",-1]
+            MEMO_List[2]=[1,"LAND ASAP","firebrick1",-1]
+            MEMO_List[3]=[1,"LAND ASAP","firebrick1",-1]
+            tracer(1,0)
+
         if FOB_N < 1500 :
             tracer(0,0)
             MEMO_List[0]=[1,"FUEL LOW","DarkOrange",2]
+            tracer(1,0)
+        else :
+            tracer(0,0)
+            MEMO_List[0]=[1,"FUEL LOW","DarkOrange",-1]
             tracer(1,0)
 
 
@@ -774,7 +795,7 @@ def update_N2(N2_L,N2_R):
 def update_MEMO(Indx,Text,Color,choice):       
     if choice == -1:
         pass
-    if choice == 1:
+    elif choice == 1:
         PRE_MEMO(Indx,Text,Color)
     elif choice == 2:
         MEMO(Indx,Text,Color)
