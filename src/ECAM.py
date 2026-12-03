@@ -376,9 +376,9 @@ def Control():
     FF_L=0
     FF_R=0
 
-    FOB_N=60
+    FOB_N=15000
     MEMO_List=[]
-    for i in range (5):
+    for i in range (20):
         MEMO_List.append([1,"a","chartreuse",-1])
     
 
@@ -395,12 +395,58 @@ def Control():
     Warn_text=''
     Warn_Index=1
 
+    Tooltips = 1
+
     while exit == 0 :
 
 
    
         if keyboard.is_pressed('m'):
             exit = 1
+
+        if keyboard.is_pressed('q') or Tooltips == 1:
+            MEMO_List[0]=[1,"Tool tips","chartreuse",1]
+            MEMO_List[1]=[2,"ENG 1 START","chartreuse",2]
+            MEMO_List[2]=[3,"ENG 2 START","chartreuse",2]
+            MEMO_List[3]=[4,"ADD FUEL","chartreuse",2]
+            MEMO_List[4]=[2,"   - A","CadetBlue1",3]
+            MEMO_List[5]=[3,"   - Z","CadetBlue1",3]
+            MEMO_List[6]=[4,"   - H","CadetBlue1",3]
+            MEMO_List[7]=[5,"Thr left ","chartreuse",2]
+            MEMO_List[8]=[6,"Thr right ","chartreuse",2]
+            MEMO_List[9]=[5,"   - I & K","CadetBlue1",3]
+            MEMO_List[10]=[6,"   - O & L","CadetBlue1",3]
+            MEMO_List[11]=[8,"EXIT","chartreuse",2]
+            MEMO_List[12]=[8,"   - M","CadetBlue1",3]
+            MEMO_List[13]=[9,"CONTINUE","chartreuse",2]
+            MEMO_List[14]=[9,"   - SPACE","CadetBlue1",3]
+            MEMO_List[15]=[1,"   - Q","CadetBlue1",3]
+
+
+
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+
+            keyboard.wait('space')
+            MEMO_List[0]=[1,"Tool tips","chartreuse",-1]
+            MEMO_List[1]=[2,"ENG 1 START","chartreuse",-1]
+            MEMO_List[2]=[3,"ENG 2 START","chartreuse",-1]
+            MEMO_List[3]=[4,"ADD FUEL","chartreuse",-1]
+            MEMO_List[4]=[2,"   - A","CadetBlue1",-1]
+            MEMO_List[5]=[3,"   - Z","CadetBlue1",-1]
+            MEMO_List[6]=[4,"   - H","CadetBlue1",-1]
+            MEMO_List[7]=[5,"Thr left ","chartreuse",-1]
+            MEMO_List[8]=[6,"Thr right ","chartreuse",-1]
+            MEMO_List[9]=[5,"   - I","CadetBlue1",-1]
+            MEMO_List[10]=[6,"   - O","CadetBlue1",-1]
+            MEMO_List[11]=[8,"EXIT","chartreuse",-1]
+            MEMO_List[12]=[8,"   - M","CadetBlue1",-1]
+            MEMO_List[13]=[9,"CONTINUE","chartreuse",-1]
+            MEMO_List[14]=[9,"   - SPACE","CadetBlue1",-1]
+            MEMO_List[15]=[1,"   - Q","CadetBlue1",-1]
+
+            Tooltips = 0
 
 
 
@@ -418,7 +464,12 @@ def Control():
                     EGT_L=round(EGT_L,0)
                     FF_L=round(FF_L,0)
                     FOB_N-=(FF_L+FF_R)/216000
-        
+                    MEMO_List[1]=[2,"ENG 1 START","chartreuse",2]
+
+                    MEMOT.clear()
+                    for i in range (len(MEMO_List)):
+                        update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+
                     update_FOB(trunc(FOB_N))
                     update_N1_Text(N1_L,N1_R)
                     update_N1_Arrow(N1_L,N1_R)
@@ -445,6 +496,11 @@ def Control():
                     EGT_R=round(EGT_R,0)
                     FF_R=round(FF_R,0)
                     FOB_N-=(FF_L+FF_R)/216000
+                    MEMO_List[2]=[3,"ENG 2 START","chartreuse",2]
+
+                    MEMOT.clear()
+                    for i in range (len(MEMO_List)):
+                        update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
         
                     update_FOB(trunc(FOB_N))
                     update_N1_Text(N1_L,N1_R)
@@ -464,7 +520,7 @@ def Control():
             tracer(1,0)
 
         if keyboard.is_pressed('h'):
-            FOB_N+=10
+            FOB_N+=100
             tracer(0,0)
             update_FOB(trunc(FOB_N))
             tracer(1,0)
@@ -873,7 +929,7 @@ EGT_Arrow(-100,80,40,0)
 
 
 default_screen()
-FOB(35000)
+FOB(15000)
 FuelFlow_Left(0)
 FuelFlow_Right(0)
 #PRE_MEMO(1,"T.O",'chartreuse')
