@@ -1,7 +1,6 @@
 - [X] Add Limits to throttles
 - [X] Button to add Fuel
 - [X] Fuel consumption 
-- [ ] Flaps Button
 - [X] Add Better EGT and N2 logic after N1:20%
 - [X] Need to remake Update_Memo()
 - [X] Turn Eng Off if fuel is very low (FOB = less than 40kg)

@@ -404,7 +404,7 @@ def Control():
         if keyboard.is_pressed('m'):
             exit = 1
 
-        if keyboard.is_pressed('q') or Tooltips == 1:
+        if keyboard.is_pressed('t') or Tooltips == 1:
             MEMO_List[0]=[1,"Tool tips","chartreuse",1]
             MEMO_List[1]=[2,"ENG 1 START","chartreuse",2]
             MEMO_List[2]=[3,"ENG 2 START","chartreuse",2]
@@ -420,7 +420,7 @@ def Control():
             MEMO_List[12]=[8,"   - M","CadetBlue1",3]
             MEMO_List[13]=[9,"CONTINUE","chartreuse",2]
             MEMO_List[14]=[9,"   - SPACE","CadetBlue1",3]
-            MEMO_List[15]=[1,"   - Q","CadetBlue1",3]
+            MEMO_List[15]=[1,"   - T","CadetBlue1",3]
 
 
 
@@ -652,6 +652,65 @@ def Control():
             update_FOB(trunc(FOB_N))
             tracer(1,0)
 
+
+
+        if EL_State==1:
+            if keyboard.is_pressed('q'):
+                    
+                tracer(0,0)
+                Throttle_L=20
+                update_Throttle(Throttle_L,Throttle_R)
+                MEMO_List[1]=[2,"ENG 1 Shutdown","firebrick1",2]
+                MEMOT.clear()
+                for i in range (len(MEMO_List)):
+                    update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+                tracer(1,0)
+    
+                while Throttle_L<N1_L :
+                    tracer(0,0)
+                    N1_L-=0.1
+                    EGT_L-=1
+                    N2_L-=0.05
+                    FF_L-=3
+                    N1_L=round(N1_L,1)
+                    N2_L=round(N2_L,2)
+                    EGT_L=round(EGT_L,0)
+                    FF_L=round(FF_L,0)
+                    update_N1_Text(N1_L,N1_R)
+                    update_N1_Arrow(N1_L,N1_R)
+                    update_EGT(EGT_L,EGT_R)
+                    update_EGT_Arrow(EGT_L,EGT_R)
+                    update_N2(N2_L,N2_R)
+                    update_FF(FF_L,FF_R)
+                    tracer(1,0)
+    
+    
+    
+                for i in range (200):
+                    tracer(0,0)
+                    sleep(0.01+i/32000)
+                    N1_L-=0.1
+                    N2_L-=0.3
+                    EGT_L-=2
+                    FF_L-=2
+                    N1_L=round(N1_L,1)
+                    N2_L=round(N2_L,1)
+                    EGT_L=round(EGT_L,0)
+                    FF_L=round(FF_L,0)
+    
+                    update_N1_Text(N1_L,N1_R)
+                    update_N1_Arrow(N1_L,N1_R)
+                    update_EGT(EGT_L,EGT_R)
+                    update_EGT_Arrow(EGT_L,EGT_R)
+                    update_N2(N2_L,N2_R)
+                    update_FF(FF_L,FF_R)
+                    tracer(1,0)
+                EL_State=0
+                tracer(1,0)
+
+
+
+
         if FOB_N < 40 and EL_State==1:
             tracer(0,0)
             Throttle_L=20
@@ -731,7 +790,58 @@ def Control():
             tracer(1,0)
 
 
-
+        if ER_State==1:
+            if keyboard.is_pressed('s'):
+                    tracer(0,0)
+                    Throttle_R=20
+                    update_Throttle(Throttle_L,Throttle_R)
+                    MEMO_List[2]=[3,"ENG 2 Shutdown","firebrick1",2]
+                    MEMOT.clear()
+                    for i in range (len(MEMO_List)):
+                        update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+                    tracer(1,0)
+        
+                    while Throttle_R<N1_R :
+                        tracer(0,0)
+                        N1_R-=0.1
+                        EGT_R-=1
+                        N2_R-=0.05
+                        FF_R-=3
+                        N1_R=round(N1_R,1)
+                        N2_R=round(N2_R,2)
+                        EGT_R=round(EGT_R,0)
+                        FF_R=round(FF_R,0)
+                        update_N1_Text(N1_L,N1_R)
+                        update_N1_Arrow(N1_L,N1_R)
+                        update_EGT(EGT_L,EGT_R)
+                        update_EGT_Arrow(EGT_L,EGT_R)
+                        update_N2(N2_L,N2_R)
+                        update_FF(FF_L,FF_R)
+                        tracer(1,0)
+        
+        
+        
+                    for i in range (200):
+                        tracer(0,0)
+                        sleep(0.01+i/32000)
+                        N1_R-=0.1
+                        N2_R-=0.3
+                        EGT_R-=2
+                        FF_R-=2
+                        N1_R=round(N1_R,1)
+                        N2_R=round(N2_R,1)
+                        EGT_R=round(EGT_R,0)
+                        FF_R=round(FF_R,0)
+        
+                        update_N1_Text(N1_L,N1_R)
+                        update_N1_Arrow(N1_L,N1_R)
+                        update_EGT(EGT_L,EGT_R)
+                        update_EGT_Arrow(EGT_L,EGT_R)
+                        update_N2(N2_L,N2_R)
+                        update_FF(FF_L,FF_R)
+                        tracer(1,0)
+                    ER_State=0
+                    tracer(1,0)
 
 
 
