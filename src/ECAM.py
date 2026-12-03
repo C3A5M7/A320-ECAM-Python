@@ -37,6 +37,7 @@ MEMOT.hideturtle()
 #Dark Blue - 'MidnightBlue'
 #White - 'White'
 #Orange - 'DarkOrange'
+#Red - 'firebrick1'
 
 def start():
     bgcolor('MidnightBlue')
@@ -376,6 +377,10 @@ def Control():
     FF_R=0
 
     FOB_N=60
+    MEMO_List=[]
+    for i in range (5):
+        MEMO_List.append([1,"a","chartreuse",-1])
+    
 
     Pre_memo_text=''
     Pre_memo_Index=1
@@ -585,6 +590,7 @@ def Control():
             tracer(0,0)
             Throttle_L=20
             update_Throttle(Throttle_L,Throttle_R)
+            MEMO_List[1]=[2,"ENG 1 FAIL","firebrick1",2]
             tracer(1,0)
 
             while Throttle_L<N1_L :
@@ -629,12 +635,35 @@ def Control():
             EL_State=0
             tracer(1,0)
 
+        if FOB_N < 40 and EL_State==0 and ER_State==0 :
+            tracer(0,0)
+            MEMO_List[3]=[1,"LAND ASAP","firebrick1",3]
+            tracer(1,0)
+
+        if FOB_N < 1500 :
+            tracer(0,0)
+            MEMO_List[0]=[1,"FUEL LOW","DarkOrange",2]
+            tracer(1,0)
+
+
+        if len(MEMO_List) != 0:
+            tracer(0,0)
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+
+
+
+
+
 
 
         if FOB_N < 40 and ER_State==1:
             tracer(0,0)
             Throttle_R=20
             update_Throttle(Throttle_L,Throttle_R)
+            MEMO_List[2]=[3,"ENG 2 FAIL","firebrick1",2]
             tracer(1,0)
 
             while Throttle_R<N1_R :
@@ -742,14 +771,17 @@ def update_N2(N2_L,N2_R):
     N2_Left(N2_L)
     N2_Right(N2_R)         
 
-def update_MEMO(Indx,Text,Color,choice):       #NEED to be remade
-    MEMOT.clear()
+def update_MEMO(Indx,Text,Color,choice):       
+    if choice == -1:
+        pass
     if choice == 1:
         PRE_MEMO(Indx,Text,Color)
     elif choice == 2:
         MEMO(Indx,Text,Color)
-    else :
+    elif choice == 3:
         POST_MEMO(Indx,Text,Color)     
+
+
 
 
 def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
