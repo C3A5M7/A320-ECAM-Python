@@ -397,6 +397,9 @@ def Control():
 
     Tooltips = 1
 
+    Take_off=0
+    Landing=0
+
     while exit == 0 :
 
 
@@ -651,6 +654,18 @@ def Control():
             FOB_N-=(FF_L+FF_R)/216000
             update_FOB(trunc(FOB_N))
             tracer(1,0)
+
+
+        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1:
+            MEMO_List[1]=[2,"T.O Inhibit","CadetBlue1",1]
+            tracer(0,0)
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+
+
+
 
 
 
