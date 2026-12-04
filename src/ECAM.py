@@ -400,6 +400,8 @@ def Control():
     Take_off=0
     Landing=0
 
+    Gear_lever=1
+
     while exit == 0 :
 
 
@@ -656,7 +658,28 @@ def Control():
             tracer(1,0)
 
 
-        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1:
+        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1 and landing == 0 and Gear_lever == 1 :
+            Take_off = 1
+            GO_Around = 0
+            landing = 0
+
+        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1 and landing == 0 and Gear_lever == 1 :
+            GO_Around = 1
+            Take_off = 1
+            landing = 0
+
+        if GO_Around == 1:
+            MEMO_List[1]=[2,"GO AROUND","firebrick1",1]
+            tracer(0,0)
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+
+            
+            
+
+        if Take_off == 1:
             MEMO_List[1]=[2,"T.O Inhibit","CadetBlue1",1]
             tracer(0,0)
             MEMOT.clear()
@@ -665,8 +688,20 @@ def Control():
             tracer(1,0)
 
 
+        if landing == 1:
+            MEMO_List[1]=[2,"Land Inhibit","CadetBlue1",1]
+            tracer(0,0)
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
 
 
+        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 1:
+            landing = 1
+            Take_off = 0
+            GO_Around = 0
+            
 
 
         if EL_State==1:
