@@ -34,6 +34,7 @@ MEMOT.hideturtle()
 #Color Used    
 #Green - 'chartreuse'
 #Light Blue - 'CadetBlue1'
+#Mid Blue - 'MediumBlue'
 #Dark Blue - 'MidnightBlue'
 #White - 'White'
 #Orange - 'DarkOrange'
@@ -42,7 +43,83 @@ MEMOT.hideturtle()
 def start():
     bgcolor('MidnightBlue')
     color('chartreuse')
+
+
+
+def Title_screen():
+    penup()
+    goto(-750,250)
+    setheading(-45)
+    color('MediumBlue')
+    tracer(0,0)
+    for i in range (250):
+        penup()
+        goto(250-i*4,250)
+        pendown()
+        forward(1000)
+    tracer(1,0)
+    penup()
+
+
+
+
+    color('MidnightBlue')
+
+
+
+    goto(-200,150)
+    pendown()
+    begin_fill()
+    goto(200,150)
+    goto(200,-150)
+    goto(-200,-150)
+    goto(-200,150)
+    end_fill()
+
+    color('White')
+    goto(200,150)
+    goto(200,-150)
+    goto(-200,-150)
+    goto(-200,150)
+
+
+    penup()
+
+    goto(0,50)
+    pendown()
+    color('CadetBlue1')
+    write("A320", align="center", font=("Courier", 30, "normal"))
+    penup()
+
+    goto(0,0)
+    pendown()
+    color('CadetBlue1')
+    write("ECAM", align="center", font=("Courier", 30, "normal"))
+    penup()
+
+    goto(0,-50)
+    pendown()
+    color('CadetBlue1')
+    write("IN PYTHON", align="center", font=("Courier", 25, "normal"))
+    penup()
+
+    goto(0,-100)
+    pendown()
+    color('DarkOrange')
+    write("Made By", align="center", font=("Courier", 12, "normal"))
+    penup()
     
+    goto(0,-115)
+    pendown()
+    color('chartreuse')
+    write("C3A5M7", align="center", font=("Courier", 12, "normal"))
+    penup()
+
+    keyboard.wait('space')
+    clear()
+    setheading(0)
+    
+
 
 def default_screen():
     color('White')
@@ -120,6 +197,7 @@ def default_screen():
     goto(0,-50)
     pendown()
     write("KG/H", align="center", font=("Courier", 16, "normal"))
+    penup()
 
 
 
@@ -398,7 +476,8 @@ def Control():
     Tooltips = 1
 
     Take_off=0
-    Landing=0
+    landing=0
+    GO_Around=0
 
     Gear_lever=1
 
@@ -1069,7 +1148,7 @@ def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
 screen = Screen()
 screen.setup(width=500, height=500)
 speed(0)
-
+tracer(0,0)
 start()
 
 Circular_Gauge(-100,140,40)
@@ -1097,11 +1176,49 @@ FuelFlow_Right(0)
 #MEMO(2,"T.O CONFIG",'chartreuse')
 #POST_MEMO(2,"CHECK",'CadetBlue1')
 
-Warn(1,"PARK BRK",'DarkOrange')
 
 N2_Left(0)
 N2_Right(0)
 hideturtle()
+
+tracer(1,0)
+Title_screen()
+
+clear()
+
+tracer(0,0)
+start()
+
+Circular_Gauge(-100,140,40)
+Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
+Throttle_ring(-100,180,40,20)  
+
+Circular_Gauge(100,140,40)
+Arrow(100,180,40,0)
+Throttle_ring(100,180,40,20)
+
+EGT_Gauge(100,40,40,0)
+EGT_Arrow(100,80,40,0)
+EGT_Gauge(-100,40,40,0)
+EGT_Arrow(-100,80,40,0)
+
+
+
+
+default_screen()
+FOB(15000)
+FuelFlow_Left(0)
+FuelFlow_Right(0)
+#PRE_MEMO(1,"T.O",'chartreuse')
+#MEMO(1,"FLAPS",'chartreuse')
+#MEMO(2,"T.O CONFIG",'chartreuse')
+#POST_MEMO(2,"CHECK",'CadetBlue1')
+
+
+N2_Left(0)
+N2_Right(0)
+hideturtle()
+tracer(1,0)
 Control()
 
 
