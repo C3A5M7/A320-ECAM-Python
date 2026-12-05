@@ -130,14 +130,47 @@ def Title_screen():
 def default_screen():
     color('White')
     penup()
-    goto(-300,-100)
+    goto(-250,250)
     pendown()
-    forward(600)
+    goto(250,250)
+    goto(250,-250)
+    goto(-250,-250)
+    goto(-250,250)
+    penup()
+
+    goto(500,400)
+    write("Hello from France", align="center", font=("Courier", 16, "normal"))
+
+    goto(300,170)
+    write("- N1 is the engine fan speed (the front blades)", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,80)
+    write("- EGT is the Exhaust Gas Temperature from the end of the engine", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,0)
+    write("- N2 is the speed of rotation of the high pressure spool in the engine ", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,-50)
+    write("- FF is the Fuel Flow of each engine in Kg per Hours", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,-100)
+    write("- FOB is Fuel On Board, it's the totality of the fuel in the plane ", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,-150)
+    write("Down after the FOB is the MEMO ", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,-200)
+    write("The MEMO show most important informations like engine Starting, Fuel Low ", align="left", font=("Courier", 16, "normal"))
+
+
+    goto(-250,-100)
+    pendown()
+    forward(500)
     penup()
     setheading(-90)
     goto(75,-100)
     pendown()
-    forward(200)
+    forward(150)
     setheading(0)
 
     color('White')
@@ -204,6 +237,13 @@ def default_screen():
     pendown()
     write("KG/H", align="center", font=("Courier", 16, "normal"))
     penup()
+
+    goto(190,-240)
+    pendown()
+    color('MediumBlue')
+    write("Made By C3A5M7", align="center", font=("Courier", 12, "normal"))
+    penup()
+
 
 
 
@@ -1207,7 +1247,6 @@ EGT_Gauge(100,40,40,0)
 EGT_Arrow(100,80,40,0)
 EGT_Gauge(-100,40,40,0)
 EGT_Arrow(-100,80,40,0)
-
 
 
 
