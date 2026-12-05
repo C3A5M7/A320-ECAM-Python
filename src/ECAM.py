@@ -115,6 +115,12 @@ def Title_screen():
     write("C3A5M7", align="center", font=("Courier", 12, "normal"))
     penup()
 
+    goto(0,-140)
+    pendown()
+    color('chartreuse')
+    write("Press Space to continue ", align="center", font=("Courier", 20, "normal"))
+    penup()
+
     keyboard.wait('space')
     clear()
     setheading(0)
