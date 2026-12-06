@@ -20,33 +20,64 @@
 >For MacOs must be run as admin with Sudo and accessibility 
 
 
+## Features
 
->[!NOTE]
->   
+The ECAM simulate the plane fuel comsumption, Eng 1 & 2 and some simple phase of flight like landing, Go-around and take-off
 
-## Base of game
+## How to use
+
 
 ### Controls
 
-This is a Picross game so you need to know the basics of Picross:
+ECAM stand for **Electronic Centralized Aircraft Monitor**
 
 You can :
-- Move 
-- Place Block (1) and Diamonds(2)
+- Move the Left and Right Throttle      (IK & OL)
+- Start Engine 1 and 2              (A & Z)
+- Kill Engine 1 and 2   (Q & S)
+- Deploy and retract Landing gear   (G)
+- add Fuel  (H)
+
+To start using the engine 1 or 2 by moving the throttle you first need to turn them on one at the time.
+
 
 (1) - The Block is what you need to place on precise coordinate to make the shape of the Picross and finish the Picross
 
 (2) - Technically, the diamond is optional but basically the diamond can helps you figuring out where to place the remainings blocks
 
-### Goal of the game
+### Checklist
+Pre-flight checks
+- Throttle - - - - - - - - - - - - - - - - - - - - Idle
+- Fuel Quantity - - - - - - - - - - - - - - Checked
+- No warning - - - - - - - - - - - - - - - Checked
+- Gear Down - - - - - - - - - - - - - - - Checked
 
-In Picross, you have a shape (generally a square) of X*X blocks with numbers on the sides.
+Engine Start
+- Throttle - - - - - - - - - - - - - - - - - - - - Idle
+- Start Engine 1 - - - - - - - - - - - - - - Started
+- Engine 1 N2 > 55 % - - - - - - - - - - Checked
+- Engine 1 Stabilized - - - - - - - - - - Checked
+- Start Engine 2 - - - - - - - - - - - - - - Started
+- Engine 2 N2 > 55 % - - - - - - - - - - Checked
+- Engine 2 Stabilized - - - - - - - - - - Checked
+- Both Engines Running - - - - - - - - -Checked
 
-Each numbers is how many block you have in the line for example :
+Taxi
+- Not Implemented
 
-2 3 1 
+Takeoff
+- Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
 
-This mean in first you 2 consecutives blocks and a void(diamond) of 1 or more after you get 3 consecutives blocks and a void or more and finally one block.
+Landing
+- 
+
+At Gate
+- Engine 1 Kill switch - - - - - - - - - - - - - Set
+- Engine 1 N1 at 0 % - - - - - - - - - - - - - Checked
+- Engine 2 Kill switch - - - - - - - - - - - - - Set
+- Engine 2 N1 at 0 % - - - - - - - - - - - - - Checked
+
+
 
 ### Tips
 
