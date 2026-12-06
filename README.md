@@ -63,9 +63,10 @@ Engine Start
 - Both Engines Running - - - - - - - - -Checked
 
 Taxi
-- Not Implemented
+- Throttle Not Above 40 % - - - - - - - Checked
 
 Takeoff
+- Throttle Full Power - - - - - - - - - - - - - - Set
 - Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
 
 Landing
@@ -81,46 +82,13 @@ At Gate
 
 ### Tips
 
-if your grid is for example 10 by 10 and you need just to place 6 blocks , what you can do is count the number of block from each side, and then place block at the overlapping coordinate
+You can Drag the Right side of the window to see some details about each parts of the display
 
-6 | # # # # # # _ _ _ _ | from left to right 
-
-6 | _ _ _ _ # # # # # # | from right to left
-
-6 | + + + + X X + + + + | only the two at center are overlapping
-
-X= blocks (overlapping ones)  
-+= non-overlapping blocks   
-#= counting block from each side.  
-_= No blocks
-
-
-Take your time you are not limited by time
-
-
-## Features
-
-- Teleport cursor when on the side to get to the other side
-- Blocks and Diamonds
-- Various Picross from 5x5 to 15x15
-- Main menu
-- Selection Menu after finishing a Picross
 
 ## Included Picross
 
-<ol>
-    <li>Castle from Picross S (5X5)</li>
-    <li>Game Boy from Mario's Picross (15X15)</li>
-    <li>Snail from Mario's Picross (10x10)</li>
-    <li>Glove from Mario's Picross (10x10)</li>
-    <li>Star from Mario's Picross (10x10)</li>
-    <li>Spike from Mario's Picross (10x10)</li>
-    <li>Burger from Mario's Picross (15X15)</li>
-    <li>Phone from Mario's Picross (15X15)</li>
-    <li>P like Picross made by myself (5X5)</li>
-</ol>
 
-## Quick Start
+## Quick Start / Install
 
 ### With pip
 
