@@ -41,10 +41,6 @@ You can :
 To start using the engine 1 or 2 by moving the throttle you first need to turn them on one at the time.
 
 
-(1) - The Block is what you need to place on precise coordinate to make the shape of the Picross and finish the Picross
-
-(2) - Technically, the diamond is optional but basically the diamond can helps you figuring out where to place the remainings blocks
-
 ### Checklist
 Pre-flight checks
 - Throttle - - - - - - - - - - - - - - - - - - - - Idle
@@ -70,7 +66,7 @@ Takeoff
 - Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
 
 Landing
-- 
+- Temp
 
 At Gate
 - Engine 1 Kill switch - - - - - - - - - - - - - Set
@@ -85,7 +81,6 @@ At Gate
 You can Drag the Right side of the window to see some details about each parts of the display
 
 
-## Included Picross
 
 
 ## Quick Start / Install
