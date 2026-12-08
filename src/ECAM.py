@@ -822,11 +822,35 @@ def Control():
             tracer(1,0)
 
 
-        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 1:
+        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 0:
+            Gear_lever = 1
+
             landing = 1
             Take_off = 0
             GO_Around = 0
-            
+
+        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 1:
+            Gear_lever = 0
+
+            landing = 0
+            Take_off = 0
+            GO_Around = 0
+
+        if Gear_lever == 1 :
+            tracer(0,0)
+            MEMO_List[8]=[6,"Gear DOWN","chartreuse",2]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+        else:
+            tracer(0,0)
+            MEMO_List[8]=[6,"Gear DOWN","chartreuse",2]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+
 
 
         if EL_State==1:

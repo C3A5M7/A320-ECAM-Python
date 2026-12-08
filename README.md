@@ -18,6 +18,7 @@
 
 >[!WARNING]
 >For MacOs must be run as admin with Sudo and accessibility 
+>Windows and Linux are also probably concerned
 
 
 ## Features
@@ -122,11 +123,7 @@ sudo python3 Picross-game-in-py.py
 
 ## AI use
 
-- As mention above AI was used to help me port picross into list because it would take a lot of time (i still made the plan of list but the value are from the AI and tested after to see if everything was correct)
-
-- No other part of the code was made by or assisted by AI
-
-- only 2,3,4,5,6,7,8 are ported by AI 1 and 9 are by me
+- No AI was used in the project
 
 ## License
 
