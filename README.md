@@ -36,7 +36,7 @@ You can :
 - Move the Left and Right Throttle      (IK & OL)
 - Start Engine 1 and 2              (A & Z)
 - Kill Engine 1 and 2   (Q & S)
-- Deploy and retract Landing gear   (G)
+- Deploy and retract Landing gear   (G) (you can't retract Landing gear on ground)
 - add Fuel  (H)
 
 To start using the engine 1 or 2 by moving the throttle you first need to turn them on one at the time.

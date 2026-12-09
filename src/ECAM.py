@@ -851,7 +851,7 @@ def Control():
                 update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
             tracer(1,0)
 
-
+        
 
         if EL_State==1:
             if keyboard.is_pressed('q'):
@@ -1241,10 +1241,6 @@ default_screen()
 FOB(15000)
 FuelFlow_Left(0)
 FuelFlow_Right(0)
-#PRE_MEMO(1,"T.O",'chartreuse')
-#MEMO(1,"FLAPS",'chartreuse')
-#MEMO(2,"T.O CONFIG",'chartreuse')
-#POST_MEMO(2,"CHECK",'CadetBlue1')
 
 
 N2_Left(0)
@@ -1278,10 +1274,6 @@ default_screen()
 FOB(15000)
 FuelFlow_Left(0)
 FuelFlow_Right(0)
-#PRE_MEMO(1,"T.O",'chartreuse')
-#MEMO(1,"FLAPS",'chartreuse')
-#MEMO(2,"T.O CONFIG",'chartreuse')
-#POST_MEMO(2,"CHECK",'CadetBlue1')
 
 
 N2_Left(0)
