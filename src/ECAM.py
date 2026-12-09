@@ -12,6 +12,8 @@ EGTAT=Turtle()      #Turtle for EGT Arrow
 FFT=Turtle()        #Turtle for FF
 FOBT=Turtle()       #Turtle for FOB
 MEMOT=Turtle()      #Turtle for MEMO and Post and Pre and Warn
+
+#Turtle Setup
 N1T.speed(0)
 N1AT.speed(0)
 TROT.speed(0)
@@ -32,6 +34,7 @@ FOBT.hideturtle()
 MEMOT.hideturtle()
 
 #Color Used    
+
 #Green - 'chartreuse'
 #Light Blue - 'CadetBlue1'
 #Mid Blue - 'MediumBlue'
@@ -40,13 +43,13 @@ MEMOT.hideturtle()
 #Orange - 'DarkOrange'
 #Red - 'firebrick1'
 
-def start():
+def start():        #set background
     bgcolor('MidnightBlue')
     color('chartreuse')
 
 
 
-def Title_screen():
+def Title_screen():  #Show the Titlescreen
     penup()
     goto(-750,250)
     setheading(-45)
@@ -60,12 +63,7 @@ def Title_screen():
     tracer(1,0)
     penup()
 
-
-
-
     color('MidnightBlue')
-
-
 
     goto(-200,150)
     pendown()
@@ -81,7 +79,6 @@ def Title_screen():
     goto(200,-150)
     goto(-200,-150)
     goto(-200,150)
-
 
     penup()
 
@@ -126,8 +123,7 @@ def Title_screen():
     setheading(0)
     
 
-
-def default_screen():
+def default_screen(): #show the Ecam but freezed for the title screen
     color('White')
     penup()
     goto(-250,250)
@@ -247,7 +243,7 @@ def default_screen():
 
 
 
-def N2_Left(N):
+def N2_Left(N): #show N2 for Left Engine
 
     N2T.color('chartreuse')
     N2T.penup()
@@ -259,7 +255,7 @@ def N2_Left(N):
 
 
 
-def N2_Right(N):
+def N2_Right(N): #show N2 for Right Engine
 
     N2T.color('chartreuse')
     N2T.penup()
@@ -276,7 +272,7 @@ def N2_Right(N):
 
 
 
-def FuelFlow_Left(N):
+def FuelFlow_Left(N): #show Fuel Flow for Left Engine
 
     FFT.color('chartreuse')
     FFT.penup()
@@ -286,7 +282,7 @@ def FuelFlow_Left(N):
     FFT.penup()
 
 
-def FuelFlow_Right(N):
+def FuelFlow_Right(N): #show Fuel Flow for Right Engine
 
     FFT.color('chartreuse')
     FFT.penup()
@@ -301,7 +297,7 @@ def FuelFlow_Right(N):
 
 
 
-def FOB(N):
+def FOB(N): #show the Fuel On Board
 
     FOBT.color('chartreuse')
     FOBT.penup()
@@ -324,7 +320,7 @@ def FOB(N):
 
 
 
-def Circular_Gauge(X,Y,Size):
+def Circular_Gauge(X,Y,Size): #show a classic circular gauge 
 
     N1T.color('White')
     N1T.penup()
@@ -346,7 +342,7 @@ def Circular_Gauge(X,Y,Size):
     N1T.penup()
 
 
-def Circular_Gauge_text (X,Y,Size,N):
+def Circular_Gauge_text (X,Y,Size,N): #show text at the right bottom corner of the classic circular gauge 
 
     N1T.color('White')
     N1T.penup()
@@ -364,7 +360,7 @@ def Circular_Gauge_text (X,Y,Size,N):
 
 
 
-def EGT_Gauge(X,Y,Size,N):
+def EGT_Gauge(X,Y,Size,N): #Use circular gauge with rectangle at the bottom to make an half circle
 
     EGTT.color('White')
     EGTT.penup()
@@ -404,7 +400,7 @@ def EGT_Gauge(X,Y,Size,N):
 
 
 
-def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg               #show an green arrow at given position 
 
     N1AT.penup()
     N1AT.goto(X,Y)
@@ -415,7 +411,7 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
     N1AT.setheading(0)
 
 
-def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg   #show an green arrow for Exaust Gas Temperature
     if Angle > 13:
         EGTAT.penup()
         EGTAT.goto(X,Y)
@@ -430,7 +426,7 @@ def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
 
 
 
-def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg
+def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg #show a small blue circle that show the current throttle position
     TROT.penup()
     TROT.goto(X,Y)
     TROT.color('CadetBlue1')
@@ -445,7 +441,7 @@ def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 de
 
 
 
-def Warn (N,Text,Color):
+def Warn (N,Text,Color):        #show a text in Warn
     MEMOT.color(Color)
     MEMOT.penup()
     MEMOT.goto(100,-110+(-N*15))
@@ -453,7 +449,7 @@ def Warn (N,Text,Color):
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
 
-def POST_MEMO(N,Text,Color):
+def POST_MEMO(N,Text,Color):        #show a text just after MEMO
     MEMOT.color(Color)
     MEMOT.penup()
     MEMOT.goto(-80,-110+(-N*15))
@@ -461,14 +457,14 @@ def POST_MEMO(N,Text,Color):
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
 
-def PRE_MEMO(N,Text,Color):
+def PRE_MEMO(N,Text,Color):         #show a text just before MEMO
     MEMOT.color(Color)
     MEMOT.penup()
     MEMOT.goto(-240,-110+(-N*15))
     MEMOT.pendown()
     MEMOT.write(Text, align="left", font=("Courier", 16, "underline"))
 
-def MEMO(N,Text,Color):
+def MEMO(N,Text,Color):         #show a text in MEMO
     MEMOT.color(Color)
     MEMOT.penup()
     MEMOT.goto(-200,-110+(-N*15))
@@ -480,7 +476,7 @@ def MEMO(N,Text,Color):
 
 
 
-def Control():
+def Control():      #Main loop Stop by pressing ' m '
     exit = 0
     EL_State=0
     ER_State=0
@@ -491,8 +487,8 @@ def Control():
     Throttle_L=20
     Throttle_R=20
 
-    EGT_L=0
-    EGT_R=0
+    EGT_L=15
+    EGT_R=15
 
     N2_L=0
     N2_R=0
@@ -534,7 +530,7 @@ def Control():
         if keyboard.is_pressed('m'):
             exit = 1
 
-        if keyboard.is_pressed('t') or Tooltips == 1:
+        if keyboard.is_pressed('t') or Tooltips == 1:       #show the tooltips page at MEMO position
             MEMO_List[0]=[1,"Tool tips","chartreuse",1]
             MEMO_List[1]=[2,"ENG 1 START","chartreuse",2]
             MEMO_List[2]=[3,"ENG 2 START","chartreuse",2]
@@ -580,7 +576,7 @@ def Control():
 
 
 
-        if keyboard.is_pressed('a'):
+        if keyboard.is_pressed('a'):        #Start Engine 1 and update EGT FF FOB N1 and N2
             if EL_State == 0 and FOB_N > 41 :
                 for i in range (200):
                     tracer(0,0)
@@ -612,7 +608,7 @@ def Control():
                 EL_State = 1
 
 
-        if keyboard.is_pressed('z'):
+        if keyboard.is_pressed('z'):    #Start Engine 2 and update EGT FF FOB N1 and N2
             if ER_State == 0 and FOB_N > 41 :
                 for i in range (200):
                     tracer(0,0)
@@ -643,37 +639,37 @@ def Control():
     
                 ER_State = 1
 
-        if keyboard.is_pressed('i'):
+        if keyboard.is_pressed('i'):    #Add Left Throttle
             Throttle_L+=1
             tracer(0,0)
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        if keyboard.is_pressed('h'):
+        if keyboard.is_pressed('h'):  #Add FUEL
             FOB_N+=100
             tracer(0,0)
             update_FOB(trunc(FOB_N))
             tracer(1,0)
 
-        if keyboard.is_pressed('k'):
+        if keyboard.is_pressed('k'): #Remove Left Throttle
             Throttle_L-=1
             tracer(0,0)
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        if keyboard.is_pressed('o'):
+        if keyboard.is_pressed('o'): #Add Right Throttle
             Throttle_R+=1
             tracer(0,0)
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        if keyboard.is_pressed('l'):
+        if keyboard.is_pressed('l'): #Remove Right Throttle
             Throttle_R-=1
             tracer(0,0)
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
             
-        if Throttle_L>N1_L:
+        if Throttle_L>N1_L:         #Update of N1 EGT N2 FF when the throttle is higher
             if EL_State == 1 :
                 tracer(0,0)
                 N1_L+=0.1
@@ -693,7 +689,7 @@ def Control():
                 tracer(1,0)
 
 
-        if Throttle_L<N1_L:
+        if Throttle_L<N1_L: #Update of N1 EGT N2 FF when the throttle is Lower
             if EL_State == 1 :
                 tracer(0,0)
                 N1_L-=0.1
@@ -713,7 +709,7 @@ def Control():
                 tracer(1,0)
 
 
-        if Throttle_R>N1_R:
+        if Throttle_R>N1_R: #Update of N1 EGT N2 FF when the throttle is higher
             if ER_State == 1 :
                 tracer(0,0)
                 N1_R+=0.1
@@ -733,7 +729,7 @@ def Control():
                 tracer(1,0)
 
 
-        if Throttle_R<N1_R:
+        if Throttle_R<N1_R: #Update of N1 EGT N2 FF when the throttle is Lower
             if ER_State == 1 :
                 tracer(0,0)
                 N1_R-=0.1
@@ -752,38 +748,38 @@ def Control():
                 update_FF(FF_L,FF_R)
                 tracer(1,0)
         
-        if Throttle_L<20:
+        if Throttle_L<20:   #Lock throttle above 20 %
             tracer(0,0)
             Throttle_L=20
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        elif Throttle_L>99:
+        elif Throttle_L>99: #Lock throttle Below 99 %
             tracer(0,0)
             Throttle_L=99
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        if Throttle_R<20:
+        if Throttle_R<20:   #Lock throttle above 20 %
             tracer(0,0)
             Throttle_R=20
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        elif Throttle_R>99:
+        elif Throttle_R>99: #Lock throttle Below 99 %
             tracer(0,0)
             Throttle_R=99
             update_Throttle(Throttle_L,Throttle_R)
             tracer(1,0)
 
-        if FF_L > 1 or FF_R > 1:
+        if FF_L > 1 or FF_R > 1:        #Update Fuel Flow
             tracer(0,0)
             FOB_N-=(FF_L+FF_R)/216000
             update_FOB(trunc(FOB_N))
             tracer(1,0)
 
 
-        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1 and landing == 0 and Gear_lever == 1 :
+        if Throttle_R == 99 and Throttle_L == 99 and EL_State == 1 and ER_State == 1 and landing == 0 and Gear_lever == 1 : 
             Take_off = 1
             GO_Around = 0
             landing = 0
@@ -822,7 +818,7 @@ def Control():
             tracer(1,0)
 
 
-        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 0:
+        if keyboard.is_pressed('g') and ( EL_State==1 or ER_State==1 ) and Gear_lever == 0:   
             Gear_lever = 1
 
             landing = 1
@@ -853,7 +849,7 @@ def Control():
 
         
 
-        if EL_State==1:
+        if EL_State==1:         #Shutdown Engine 1
             if keyboard.is_pressed('q'):
                     
                 tracer(0,0)
@@ -910,7 +906,7 @@ def Control():
 
 
 
-        if FOB_N < 40 and EL_State==1:
+        if FOB_N < 40 and EL_State==1:  #Engine 1 fail if ON and Fob is below 40
             tracer(0,0)
             Throttle_L=20
             update_Throttle(Throttle_L,Throttle_R)
@@ -959,7 +955,7 @@ def Control():
             EL_State=0
             tracer(1,0)
 
-        if FOB_N < 40 and EL_State==0 and ER_State==0 :
+        if FOB_N < 40 and EL_State==0 and ER_State==0 : # If both engine are Off and FOB is below 40 show Land ASAP message on MEMO
             tracer(0,0)
             MEMO_List[3]=[1,"LAND ASAP","firebrick1",3]
             tracer(1,0)
@@ -989,7 +985,7 @@ def Control():
             tracer(1,0)
 
 
-        if ER_State==1:
+        if ER_State==1:         #Shutdown Engine 2
             if keyboard.is_pressed('s'):
                     tracer(0,0)
                     Throttle_R=20
@@ -1045,7 +1041,7 @@ def Control():
 
 
 
-        if FOB_N < 40 and ER_State==1:
+        if FOB_N < 40 and ER_State==1:  #Engine 2 fail if ON and Fob is below 40
             tracer(0,0)
             Throttle_R=20
             update_Throttle(Throttle_L,Throttle_R)
@@ -1095,19 +1091,6 @@ def Control():
             tracer(1,0)
 
             
-            
-
-
-    
-
-
-
-
-
-
-             
-            
-
 
 def update_N1_Text(N1_L,N1_R,):
     N1T.clear()
@@ -1170,51 +1153,6 @@ def update_MEMO(Indx,Text,Color,choice):
 
 
 
-def ECAM(N1_L,Throttle_L,N1_R,Throttle_R,EGT_L,EGT_R,FOB_N,FF_L,FF_R,N2_L,N2_R):
-
-    clear()
-    speed(0)
-    
-    start()
-
-
-
-    
-          
-
-    
-    
-
-
-
-
-    default_screen()
-
-
-    
-
-    
-
-    
-
-    hideturtle()
-    tracer(1,0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 screen = Screen()
 screen.setup(width=500, height=500)
 speed(0)
@@ -1229,10 +1167,10 @@ Circular_Gauge(100,140,40)
 Arrow(100,180,40,0)
 Throttle_ring(100,180,40,20)
 
-EGT_Gauge(100,40,40,0)
-EGT_Arrow(100,80,40,0)
-EGT_Gauge(-100,40,40,0)
-EGT_Arrow(-100,80,40,0)
+EGT_Gauge(100,40,40,15)
+EGT_Arrow(100,80,40,15)
+EGT_Gauge(-100,40,40,15)
+EGT_Arrow(-100,80,40,15)
 
 
 
