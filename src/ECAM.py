@@ -1092,7 +1092,7 @@ def Control():      #Main loop Stop by pressing ' m '
 
             
 
-def update_N1_Text(N1_L,N1_R,):
+def update_N1_Text(N1_L,N1_R,): #Update the N1 text
     N1T.clear()
 
     Circular_Gauge(-100,140,40)
@@ -1102,45 +1102,45 @@ def update_N1_Text(N1_L,N1_R,):
     Circular_Gauge_text(100,140,40,N1_R)
 
 
-def update_N1_Arrow(N1_L,N1_R):
+def update_N1_Arrow(N1_L,N1_R): #Update the N1 arrow
     N1AT.clear()
     Arrow(-100,180,40,N1_L) 
     Arrow(100,180,40,N1_R)
                     
 
-def update_Throttle(Throttle_L,Throttle_R):
+def update_Throttle(Throttle_L,Throttle_R): #Update the throttle ring
     TROT.clear()
     Throttle_ring(-100,180,40,Throttle_L)
     Throttle_ring(100,180,40,Throttle_R)  
 
 
-def update_EGT(EGT_L,EGT_R):
+def update_EGT(EGT_L,EGT_R):    #Update the EGT text
     EGTT.clear()
     EGT_Gauge(-100,40,40,EGT_L)     # size to fit size from gauge and y= y_gauge + size_gauge
     EGT_Gauge(100,40,40,EGT_R)
 
 
-def update_EGT_Arrow(EGT_L,EGT_R):
+def update_EGT_Arrow(EGT_L,EGT_R):  #Update the EGT arrow
     EGTAT.clear()
     EGT_Arrow(-100,80,40,EGT_L/15)           #max EGT is 1500 so /15 = 100
     EGT_Arrow(100,80,40,EGT_R/15)
 
 
-def update_FOB(FOB_N):
+def update_FOB(FOB_N):  #Update the FOB text
     FOBT.clear()
     FOB(FOB_N)          
 
-def update_FF(FF_L,FF_R):
+def update_FF(FF_L,FF_R): #Update the FF text
     FFT.clear()
     FuelFlow_Left(FF_L)
     FuelFlow_Right(FF_R)          
 
-def update_N2(N2_L,N2_R):
+def update_N2(N2_L,N2_R):   #Update the N2 text
     N2T.clear()
     N2_Left(N2_L)
     N2_Right(N2_R)         
 
-def update_MEMO(Indx,Text,Color,choice):       
+def update_MEMO(Indx,Text,Color,choice):       #Update the Memo
     if choice == -1:
         pass
     elif choice == 1:
