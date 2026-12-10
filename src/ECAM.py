@@ -23,6 +23,7 @@ EGTAT.speed(0)
 FFT.speed(0)
 FOBT.speed(0)
 MEMOT.speed(0)
+
 N1T.hideturtle()
 N1AT.hideturtle()
 TROT.hideturtle()
@@ -264,14 +265,6 @@ def N2_Right(N): #show N2 for Right Engine
     N2T.write(N, align="left", font=("Courier", 16, "normal"))
     N2T.penup()
 
-
-
-
-
-
-
-
-
 def FuelFlow_Left(N): #show Fuel Flow for Left Engine
 
     FFT.color('chartreuse')
@@ -291,12 +284,6 @@ def FuelFlow_Right(N): #show Fuel Flow for Right Engine
     FFT.write(N, align="center", font=("Courier", 16, "normal"))
     FFT.penup()
 
-
-
-
-
-
-
 def FOB(N): #show the Fuel On Board
 
     FOBT.color('chartreuse')
@@ -314,11 +301,6 @@ def FOB(N): #show the Fuel On Board
     FOBT.pendown()
     FOBT.color('CadetBlue1')
     FOBT.write("KG", align="left", font=("Courier", 16, "normal"))
-
-
-
-
-
 
 def Circular_Gauge(X,Y,Size): #show a classic circular gauge 
 
@@ -341,7 +323,6 @@ def Circular_Gauge(X,Y,Size): #show a classic circular gauge
     N1T.color('White')
     N1T.penup()
 
-
 def Circular_Gauge_text (X,Y,Size,N): #show text at the right bottom corner of the classic circular gauge 
 
     N1T.color('White')
@@ -356,9 +337,6 @@ def Circular_Gauge_text (X,Y,Size,N): #show text at the right bottom corner of t
     N1T.penup()
     N1T.goto(X,Y)
     N1T.write(N, align="left", font=("Courier", 16, "normal"))
-
-
-
 
 def EGT_Gauge(X,Y,Size,N): #Use circular gauge with rectangle at the bottom to make an half circle
 
@@ -394,12 +372,6 @@ def EGT_Gauge(X,Y,Size,N): #Use circular gauge with rectangle at the bottom to m
     EGTT.goto(X+Size/2,Y+Size/2)
     EGTT.write(N, align="right", font=("Courier", 16, "normal"))
 
-
-
-
-
-
-
 def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg               #show an green arrow at given position 
 
     N1AT.penup()
@@ -409,7 +381,6 @@ def Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg       
     N1AT.pendown()
     N1AT.forward(Size)
     N1AT.setheading(0)
-
 
 def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg   #show an green arrow for Exaust Gas Temperature
     if Angle > 13:
@@ -423,9 +394,6 @@ def EGT_Arrow(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg   
         EGTAT.forward(Size/2)
         EGTAT.setheading(0)
 
-
-
-
 def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 deg #show a small blue circle that show the current throttle position
     TROT.penup()
     TROT.goto(X,Y)
@@ -438,9 +406,6 @@ def Throttle_ring(X,Y,Size,Angle): #Angle 0 = 210 Angle 100 = 0     1 = + 2.1 de
     TROT.setheading(0)
     TROT.penup()
 
-
-
-
 def Warn (N,Text,Color):        #show a text in Warn
     MEMOT.color(Color)
     MEMOT.penup()
@@ -448,14 +413,12 @@ def Warn (N,Text,Color):        #show a text in Warn
     MEMOT.pendown()
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
-
 def POST_MEMO(N,Text,Color):        #show a text just after MEMO
     MEMOT.color(Color)
     MEMOT.penup()
     MEMOT.goto(-80,-110+(-N*15))
     MEMOT.pendown()
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
-
 
 def PRE_MEMO(N,Text,Color):         #show a text just before MEMO
     MEMOT.color(Color)
@@ -471,57 +434,39 @@ def MEMO(N,Text,Color):         #show a text in MEMO
     MEMOT.pendown()
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
 
-
-
-
-
-
 def Control():      #Main loop Stop by pressing ' m '
-    exit = 0
-    EL_State=0
-    ER_State=0
+    exit = 0    #Start variables
+    EL_State=0  #Engine Left state
+    ER_State=0  #Engine Right state
 
-    N1_L=0
-    N1_R=0
+    N1_L=0  #N1 left 
+    N1_R=0  #N1 right 
 
-    Throttle_L=20
-    Throttle_R=20
+    Throttle_L=20   #Throrrle left 
+    Throttle_R=20   #Throttle right 
 
-    EGT_L=15
-    EGT_R=15
+    EGT_L=15    #Egt Left
+    EGT_R=15    #Egt Left
 
-    N2_L=0
-    N2_R=0
+    N2_L=0  #N2 left 
+    N2_R=0  #N2 right 
 
-    FF_L=0
-    FF_R=0
+    FF_L=0  #Fuel flow Left
+    FF_R=0  #Fuel flow Right
 
-    FOB_N=15000
+    FOB_N=15000 #Fob Total
     MEMO_List=[]
     for i in range (20):
         MEMO_List.append([1,"a","chartreuse",-1])
-    
-
-    Pre_memo_text=''
-    Pre_memo_Index=1
-
-    Memo_text=''
-    Memo_Index=1
-
-    Post_memo_text=''
-    Post_memo_Index=1
 
 
-    Warn_text=''
-    Warn_Index=1
+    Tooltips = 1    #Tooltips switch 1=On 0=Off
 
-    Tooltips = 1
+    Take_off=0  #T.O. switch 1=On 0=Off
+    landing=0   #Landing switch 1=On 0=Off
+    GO_Around=0 #GO-Around switch 1=On 0=Off
 
-    Take_off=0
-    landing=0
-    GO_Around=0
-
-    Gear_lever=1
+    Gear_lever=1    #Gear switch 1=On 0=Off
 
     while exit == 0 :
 
