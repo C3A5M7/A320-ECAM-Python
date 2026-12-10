@@ -25,6 +25,8 @@
 
 The ECAM simulate the plane fuel comsumption, Eng 1 & 2 and some simple phase of flight like landing, Go-around and take-off
 
+Flicker-Free refresh screen
+
 ## How to use
 
 
@@ -67,14 +69,18 @@ Takeoff
 - Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
 
 Landing
-- Temp
+- Landing gear - - - - - - - - - - - - - - Extended
 
 At Gate
 - Engine 1 Kill switch - - - - - - - - - - - - - Set
-- Engine 1 N1 at 0 % - - - - - - - - - - - - - Checked
+- Engine 1 N1 at 0 % - - - - - - - - - - Checked
 - Engine 2 Kill switch - - - - - - - - - - - - - Set
-- Engine 2 N1 at 0 % - - - - - - - - - - - - - Checked
+- Engine 2 N1 at 0 % - - - - - - - - - - Checked
 
+If GO-AROUND
+- Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
+- Landing Gear - - - - - - - - - - - - - Retracted
+- Once Stable - - Engine 1 & 2 N1 normal speed
 
 
 ### Tips
