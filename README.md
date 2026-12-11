@@ -27,6 +27,10 @@ The ECAM simulate the plane fuel comsumption, Eng 1 & 2 and some simple phase of
 
 Flicker-Free refresh screen
 
+Full control on the engine (Start,run and shutdown)
+
+Engine Mode (CLB FLEX/MCT TOGA)
+
 ## How to use
 
 
@@ -35,11 +39,12 @@ Flicker-Free refresh screen
 ECAM stand for **Electronic Centralized Aircraft Monitor**
 
 You can :
-- Move the Left and Right Throttle      (IK & OL)
+- Move the Left and Right Throttle      (I,K & O,L)
 - Start Engine 1 and 2              (A & Z)
 - Kill Engine 1 and 2   (Q & S)
 - Deploy and retract Landing gear   (G) (you can't retract Landing gear on ground)
 - add Fuel  (H)
+- show tips (T)
 
 To start using the engine 1 or 2 by moving the throttle you first need to turn them on one at the time.
 

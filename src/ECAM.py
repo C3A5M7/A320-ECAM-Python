@@ -930,6 +930,36 @@ def Control():      #Main loop Stop by pressing ' m '
             tracer(1,0)
 
 
+        if (Throttle_R == 60 and Throttle_L == 60):
+            tracer(0,0)
+            MEMO_List[10]=[3,"CLB","chartreuse",2]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+        elif (Throttle_R == 80 and Throttle_L == 80):
+            tracer(0,0)
+            MEMO_List[10]=[3,"FLEX/MCT","chartreuse",2]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+        elif  (Throttle_R >95 and Throttle_L > 95):
+            tracer(0,0)
+            MEMO_List[10]=[3,"TOGA","chartreuse",2]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+        else :
+            tracer(0,0)
+            MEMO_List[10]=[3,"TOGA","chartreuse",-1]
+            MEMOT.clear()
+            for i in range (len(MEMO_List)):
+                update_MEMO(MEMO_List[i][0],MEMO_List[i][1],MEMO_List[i][2],MEMO_List[i][3])
+            tracer(1,0)
+
+
         if ER_State==1:         #Shutdown Engine 2
             if keyboard.is_pressed('s'):
                     tracer(0,0)
