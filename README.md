@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="assets/logo.jpg" height="128px" />
+    <img src="assets/logo.png" height="128px" />
     <h1 align="center">ECAM A320 python</h1>
 </p>
 
@@ -134,3 +134,5 @@ sudo python3 Picross-game-in-py.py
 ## License
 
 This project use the [MIT License](./LICENSE), and deserve credit if used in any kind
+
+THIS IS NOT AFFILIATED WITH AIRBUS
