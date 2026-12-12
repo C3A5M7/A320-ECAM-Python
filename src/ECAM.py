@@ -12,6 +12,7 @@ EGTAT=Turtle()      #Turtle for EGT Arrow
 FFT=Turtle()        #Turtle for FF
 FOBT=Turtle()       #Turtle for FOB
 MEMOT=Turtle()      #Turtle for MEMO and Post and Pre and Warn
+ENGRAT=Turtle()
 
 #Turtle Setup
 N1T.speed(0)
@@ -23,6 +24,7 @@ EGTAT.speed(0)
 FFT.speed(0)
 FOBT.speed(0)
 MEMOT.speed(0)
+ENGRAT.speed(0)
 
 N1T.hideturtle()
 N1AT.hideturtle()
@@ -33,6 +35,7 @@ EGTAT.hideturtle()
 FFT.hideturtle()
 FOBT.hideturtle()
 MEMOT.hideturtle()
+ENGRAT.hideturtle()
 
 #Color Used    
 
@@ -154,10 +157,13 @@ def default_screen(): #show the Ecam but freezed for the title screen
     write("- FOB is Fuel On Board, it's the totality of the fuel in the plane ", align="left", font=("Courier", 16, "normal"))
 
     goto(300,-150)
-    write("Down after the FOB is the MEMO ", align="left", font=("Courier", 16, "normal"))
+    write("- Down after the FOB is the MEMO ", align="left", font=("Courier", 16, "normal"))
 
     goto(300,-200)
-    write("The MEMO show most important informations like engine Starting, Fuel Low ", align="left", font=("Courier", 16, "normal"))
+    write("- The MEMO show most important informations like engine Starting, Fuel Low ", align="left", font=("Courier", 16, "normal"))
+
+    goto(300,230)
+    write("- The Engine Rating show the actual percent of the engine mode", align="left", font=("Courier", 16, "normal"))
 
 
     goto(-250,-100)
@@ -433,6 +439,24 @@ def MEMO(N,Text,Color):         #show a text in MEMO
     MEMOT.goto(-200,-110+(-N*15))
     MEMOT.pendown()
     MEMOT.write(Text, align="left", font=("Courier", 16, "normal"))
+
+def ENGINE_RATING(N,Text,Color,Color2):
+    ENGRAT.color(Color)
+    ENGRAT.penup()
+    ENGRAT.goto(240,230)
+    ENGRAT.pendown()
+    ENGRAT.write(Text, align="right", font=("Courier", 16, "normal"))
+    ENGRAT.penup()
+    ENGRAT.goto(230,200)
+    ENGRAT.color(Color2)
+    ENGRAT.pendown()
+    ENGRAT.write(N, align="right", font=("Courier", 16, "normal"))
+    ENGRAT.color(Color)
+    ENGRAT.penup()
+    ENGRAT.goto(240,200)
+    ENGRAT.pendown()
+    ENGRAT.write('%', align="right", font=("Courier", 16, "normal"))
+    ENGRAT.penup()
 
 def Control():      #Main loop Stop by pressing ' m '
     exit = 0    #Start variables
@@ -930,6 +954,30 @@ def Control():      #Main loop Stop by pressing ' m '
             tracer(1,0)
 
 
+        if (Throttle_R < 60 and Throttle_L < 60):
+            tracer(0,0)
+            update_ENG_RATING('CLB',60)
+            tracer(1,0)
+        elif (Throttle_R > 61 and Throttle_R < 80 and Throttle_L > 61 and Throttle_L < 80):
+            tracer(0,0)
+            update_ENG_RATING('FLEX/MCT',80)
+            tracer(1,0)
+        elif (Throttle_R > 81 and Throttle_L > 81):
+            tracer(0,0)
+            update_ENG_RATING('TOGA',99)
+            tracer(1,0)
+        else:
+            tracer(0,0)
+            update_ENG_RATING('Asym Thrust','N/A')
+            tracer(1,0)
+
+
+
+
+
+
+
+
         if (Throttle_R == 60 and Throttle_L == 60):
             tracer(0,0)
             MEMO_List[10]=[3,"CLB","chartreuse",2]
@@ -1093,6 +1141,11 @@ def update_EGT(EGT_L,EGT_R):    #Update the EGT text
     EGTT.clear()
     EGT_Gauge(-100,40,40,EGT_L)     # size to fit size from gauge and y= y_gauge + size_gauge
     EGT_Gauge(100,40,40,EGT_R)
+
+def update_ENG_RATING(ENG_MODE,N):
+    ENGRAT.clear()
+    ENGINE_RATING(N,ENG_MODE,'CadetBlue1','chartreuse')
+
 
 
 def update_EGT_Arrow(EGT_L,EGT_R):  #Update the EGT arrow
