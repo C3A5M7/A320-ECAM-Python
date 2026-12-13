@@ -25,11 +25,11 @@
 
 The ECAM simulate the plane fuel comsumption, Eng 1 & 2 and some simple phase of flight like landing, Go-around and take-off
 
-Flicker-Free refresh screen
+Flicker-Free refresh screen with Turtle
 
 Full control on the engine (Start,run and shutdown)
 
-Engine Mode (CLB FLEX/MCT TOGA)
+Engine Mode (CLB FLEX/MCT TOGA) near N1
 
 ## How to use
 
@@ -140,4 +140,4 @@ sudo python3 Picross-game-in-py.py
 
 This project use the [MIT License](./LICENSE), and deserve credit if used in any kind
 
-THIS IS NOT AFFILIATED WITH AIRBUS
+THIS PROJECT IS NOT AFFILIATED WITH AIRBUS

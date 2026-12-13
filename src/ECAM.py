@@ -13,6 +13,7 @@ FFT=Turtle()        #Turtle for FF
 FOBT=Turtle()       #Turtle for FOB
 MEMOT=Turtle()      #Turtle for MEMO and Post and Pre and Warn
 ENGRAT=Turtle()
+FLAPT=Turtle()
 
 #Turtle Setup
 N1T.speed(0)
@@ -25,6 +26,7 @@ FFT.speed(0)
 FOBT.speed(0)
 MEMOT.speed(0)
 ENGRAT.speed(0)
+FLAPT.speed(0)
 
 N1T.hideturtle()
 N1AT.hideturtle()
@@ -36,6 +38,7 @@ FFT.hideturtle()
 FOBT.hideturtle()
 MEMOT.hideturtle()
 ENGRAT.hideturtle()
+FLAPT.hideturtle()
 
 #Color Used    
 
@@ -458,6 +461,80 @@ def ENGINE_RATING(N,Text,Color,Color2):
     ENGRAT.write('%', align="right", font=("Courier", 16, "normal"))
     ENGRAT.penup()
 
+
+def Flaps_position(N):
+    FLAPT.penup()
+    FLAPT.color('grey')
+    FLAPT.goto(100,-60)
+    FLAPT.setheading(0)
+    FLAPT.pendown()
+    FLAPT.forward(5)
+    FLAPT.right(60)
+    FLAPT.forward(7)
+    FLAPT.right(120)
+    FLAPT.forward(15)
+    FLAPT.right(120)
+    FLAPT.forward(7)
+    FLAPT.right(60)
+    FLAPT.forward(5)
+
+    FLAPT.penup()
+    FLAPT.goto(102,-90)
+    FLAPT.color('chartreuse')
+    FLAPT.write(N, align="center", font=("Courier", 16, "normal"))
+
+
+    FLAPT.penup()
+    FLAPT.goto(100,-60)
+    FLAPT.setheading(0)
+    FLAPT.pendown()
+    FLAPT.forward(5)
+    FLAPT.right(10)
+    FLAPT.color('chartreuse')
+    FLAPT.pendown()
+    if N == 0:
+         FLAPT.forward(10)
+    else:
+        FLAPT.forward((N*20)+30)
+    FLAPT.forward(10)
+    FLAPT.right(70)
+    FLAPT.forward(8)
+    FLAPT.right(110)
+    FLAPT.forward(10)
+    FLAPT.right(30)
+    FLAPT.forward(14)
+    FLAPT.right(150)
+    FLAPT.forward(10)
+
+    for i in range (5):
+        FLAPT.penup()
+        FLAPT.goto(100,-60)
+        FLAPT.setheading(0)
+        FLAPT.forward(5)
+        FLAPT.right(10)
+        FLAPT.color('white')
+        if i == 0:
+            pass
+        else:
+            FLAPT.forward((i*20)+30)
+            FLAPT.right(90)
+            FLAPT.forward(2)
+            FLAPT.right(-90)
+            FLAPT.pendown()
+            FLAPT.begin_fill()
+            FLAPT.forward(8)
+            FLAPT.right(70)
+            FLAPT.forward(4)
+            FLAPT.right(110)
+            FLAPT.forward(6)
+            FLAPT.right(30)
+            FLAPT.forward(10)
+            FLAPT.right(150)
+            FLAPT.forward(8)
+            FLAPT.end_fill()
+
+
+
 def Control():      #Main loop Stop by pressing ' m '
     exit = 0    #Start variables
     EL_State=0  #Engine Left state
@@ -477,6 +554,8 @@ def Control():      #Main loop Stop by pressing ' m '
 
     FF_L=0  #Fuel flow Left
     FF_R=0  #Fuel flow Right
+
+    FLAPS=0 #Flaps position from 0 to 4
 
     FOB_N=15000 #Fob Total
     MEMO_List=[]
@@ -1113,6 +1192,17 @@ def Control():      #Main loop Stop by pressing ' m '
             ER_State=0
             tracer(1,0)
 
+
+
+        if keyboard.is_pressed('f'):
+            tracer(0,0)
+            FLAPS += 1
+            if FLAPS >4:
+                FLAPS = 0
+            update_FLAPS(FLAPS)
+            tracer(1,0)
+
+
             
 
 def update_N1_Text(N1_L,N1_R,): #Update the N1 text
@@ -1178,6 +1268,9 @@ def update_MEMO(Indx,Text,Color,choice):       #Update the Memo
     elif choice == 3:
         POST_MEMO(Indx,Text,Color)     
 
+def update_FLAPS(N):
+    FLAPT.clear()
+    Flaps_position(N)
 
 
 
@@ -1241,7 +1334,7 @@ FOB(15000)
 FuelFlow_Left(0)
 FuelFlow_Right(0)
 
-
+Flaps_position(0)
 N2_Left(0)
 N2_Right(0)
 hideturtle()
