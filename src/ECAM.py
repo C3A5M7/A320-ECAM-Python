@@ -168,6 +168,9 @@ def default_screen(): #show the Ecam but freezed for the title screen
     goto(300,230)
     write("- The Engine Rating show the actual percent of the engine mode", align="left", font=("Courier", 16, "normal"))
 
+    goto(300,-80)
+    write("- The Flaps and Spoilers indicator show the spoiler and flaps state", align="left", font=("Courier", 16, "normal"))
+
 
     goto(-250,-100)
     pendown()
@@ -462,8 +465,8 @@ def ENGINE_RATING(N,Text,Color,Color2):
     ENGRAT.penup()
 
 
-def Flaps_position(N):
-    FLAPT.penup()
+def Flaps_position(N,n):
+    FLAPT.penup()   #Grey block at the center
     FLAPT.color('grey')
     FLAPT.goto(100,-60)
     FLAPT.setheading(0)
@@ -478,10 +481,26 @@ def Flaps_position(N):
     FLAPT.right(60)
     FLAPT.forward(5)
 
-    FLAPT.penup()
-    FLAPT.goto(102,-90)
+    FLAPT.penup()   #Flaps Position number
+    FLAPT.goto(114,-90)
     FLAPT.color('chartreuse')
     FLAPT.write(N, align="center", font=("Courier", 16, "normal"))
+
+    if n ==1:
+        FLAPT.penup()   #Spoilers Position number
+        FLAPT.goto(72,-90)
+        FLAPT.color('chartreuse')
+        FLAPT.write('Armed', align="center", font=("Courier", 16, "normal"))
+    else:
+        FLAPT.penup()   
+        FLAPT.goto(92,-90)
+        FLAPT.color('chartreuse')
+        FLAPT.write(n, align="center", font=("Courier", 16, "normal"))
+
+    FLAPT.penup()  
+    FLAPT.goto(103,-90)
+    FLAPT.color('chartreuse')
+    FLAPT.write("&", align="center", font=("Courier", 16, "normal"))
 
 
     FLAPT.penup()
@@ -533,6 +552,55 @@ def Flaps_position(N):
             FLAPT.forward(8)
             FLAPT.end_fill()
 
+    FLAPT.penup()
+    FLAPT.goto(100,-60)
+    FLAPT.setheading(180)
+    FLAPT.pendown()
+    FLAPT.forward(5)
+    FLAPT.right(-10)
+    FLAPT.color('chartreuse')
+    FLAPT.pendown()
+    if n == 0:
+            FLAPT.forward(10)
+    else:
+        FLAPT.forward((n*20)+30)
+    FLAPT.forward(10)
+    FLAPT.right(-70)
+    FLAPT.forward(8)
+    FLAPT.right(-110)
+    FLAPT.forward(10)
+    FLAPT.right(-30)
+    FLAPT.forward(14)
+    FLAPT.right(-150)
+    FLAPT.forward(10)
+
+    for i in range (5):
+        FLAPT.penup()
+        FLAPT.goto(100,-60)
+        FLAPT.setheading(180)
+        FLAPT.forward(5)
+        FLAPT.right(-10)
+        FLAPT.color('white')
+        if i == 0:
+            pass
+        else:
+            FLAPT.forward((i*20)+30)
+            FLAPT.right(-90)
+            FLAPT.forward(2)
+            FLAPT.right(90)
+            FLAPT.pendown()
+            FLAPT.begin_fill()
+            FLAPT.forward(8)
+            FLAPT.right(-70)
+            FLAPT.forward(4)
+            FLAPT.right(-110)
+            FLAPT.forward(6)
+            FLAPT.right(-30)
+            FLAPT.forward(10)
+            FLAPT.right(-150)
+            FLAPT.forward(8)
+            FLAPT.end_fill()
+
 
 
 def Control():      #Main loop Stop by pressing ' m '
@@ -556,6 +624,7 @@ def Control():      #Main loop Stop by pressing ' m '
     FF_R=0  #Fuel flow Right
 
     FLAPS=0 #Flaps position from 0 to 4
+    SPOILERS=0 #IRL the Spoilers go from 0% to 100ù but it's from position 0 to 4
 
     FOB_N=15000 #Fob Total
     MEMO_List=[]
@@ -595,6 +664,8 @@ def Control():      #Main loop Stop by pressing ' m '
             MEMO_List[13]=[9,"CONTINUE","chartreuse",2]
             MEMO_List[14]=[9,"   - SPACE","CadetBlue1",3]
             MEMO_List[15]=[1,"   - T","CadetBlue1",3]
+            MEMO_List[16]=[7,"   - F & V","CadetBlue1",3]
+            MEMO_List[17]=[7,"Flaps & Splr","chartreuse",2]
 
 
 
@@ -619,6 +690,8 @@ def Control():      #Main loop Stop by pressing ' m '
             MEMO_List[13]=[9,"CONTINUE","chartreuse",-1]
             MEMO_List[14]=[9,"   - SPACE","CadetBlue1",-1]
             MEMO_List[15]=[1,"   - Q","CadetBlue1",-1]
+            MEMO_List[16]=[7,"   - F & V","CadetBlue1",-1]
+            MEMO_List[17]=[7,"Flaps & Splr","chartreuse",-1]
 
             Tooltips = 0
 
@@ -1199,7 +1272,15 @@ def Control():      #Main loop Stop by pressing ' m '
             FLAPS += 1
             if FLAPS >4:
                 FLAPS = 0
-            update_FLAPS(FLAPS)
+            update_FLAPS(FLAPS,SPOILERS)
+            tracer(1,0)
+
+        if keyboard.is_pressed('v'):
+            tracer(0,0)
+            SPOILERS += 1
+            if SPOILERS >4:
+                SPOILERS = 0
+            update_FLAPS(FLAPS,SPOILERS)
             tracer(1,0)
 
 
@@ -1268,9 +1349,9 @@ def update_MEMO(Indx,Text,Color,choice):       #Update the Memo
     elif choice == 3:
         POST_MEMO(Indx,Text,Color)     
 
-def update_FLAPS(N):
+def update_FLAPS(N,n):
     FLAPT.clear()
-    Flaps_position(N)
+    Flaps_position(N,n)
 
 
 
@@ -1334,7 +1415,8 @@ FOB(15000)
 FuelFlow_Left(0)
 FuelFlow_Right(0)
 
-Flaps_position(0)
+ENGINE_RATING(60,'CLB','CadetBlue1','chartreuse')
+Flaps_position(0,0)
 N2_Left(0)
 N2_Right(0)
 hideturtle()

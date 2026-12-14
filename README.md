@@ -31,6 +31,8 @@ Full control on the engine (Start,run and shutdown)
 
 Engine Mode (CLB FLEX/MCT TOGA) near N1
 
+Control on the Flaps & Spoiler 
+
 ## How to use
 
 
@@ -43,8 +45,9 @@ You can :
 - Start Engine 1 and 2              (A & Z)
 - Kill Engine 1 and 2   (Q & S)
 - Deploy and retract Landing gear   (G) (you can't retract Landing gear on ground)
-- add Fuel  (H)
-- show tips (T)
+- Add Fuel  (H)
+- Show tips (T)
+- Deploy Flaps and Spoilers (F & V)
 
 To start using the engine 1 or 2 by moving the throttle you first need to turn them on one at the time.
 
@@ -55,6 +58,8 @@ Pre-flight checks
 - Fuel Quantity - - - - - - - - - - - - - - Checked
 - No warning - - - - - - - - - - - - - - - Checked
 - Gear Down - - - - - - - - - - - - - - - Checked
+- Flaps - - - - - - - - - - - - - - - - - - - - - - - 0
+- Spoilers  - - - - - - - - - - - - - - - - Retracted
 
 Engine Start
 - Throttle - - - - - - - - - - - - - - - - - - - - Idle
@@ -68,24 +73,36 @@ Engine Start
 
 Taxi
 - Throttle Not Above 40 % - - - - - - - Checked
+- Flaps - - - - - - - - - - - - - - - - - - - - - - - 1
+- Spoilers  - - - - - - - - - - - - - - - - - - - Armed
 
 Takeoff
 - Throttle Full Power - - - - - - - - - - - - - - Set
 - Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
+  
+Climb
+- Spoilers  - - - - - - - - - - - - - - - - - - - - - 0
+- Flaps - - - - - - - - - - - - - - - - - - - - - - - 0
+- Landing gear - - - - - - - - - - - - - Retracted
+- Throttle - - - - - - - - - - - - - - - - - Reduced
 
 Landing
 - Landing gear - - - - - - - - - - - - - - Extended
+- Flaps - - - - - - - - - - - - - - - - - - - - - - - - 4
+- Spoilers - - - - - - - - - - - - - - - - - - - Armed
 
 At Gate
 - Engine 1 Kill switch - - - - - - - - - - - - - Set
 - Engine 1 N1 at 0 % - - - - - - - - - - Checked
 - Engine 2 Kill switch - - - - - - - - - - - - - Set
 - Engine 2 N1 at 0 % - - - - - - - - - - Checked
+- Flaps - - - - - - - - - - - - - - - - - - - - - - - - 0
+- Spoilers - - - - - - - - - - - - - - - - - - - - - - 0
 
 If GO-AROUND
 - Engine 1 & 2 N1 > 98 % - - - - - - - - - - - Set
 - Landing Gear - - - - - - - - - - - - - Retracted
-- Once Stable - - Engine 1 & 2 N1 normal speed
+- Once Stable - - - - - - - - - - Reduce throttle
 
 
 ### Tips
