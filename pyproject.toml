@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "A320-ECAM"
+version = "1.0.4"
+description = "An interactive Airbus A320 ECAM engine and flight display simulator built in Python with turtle"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "keyboard",
+]
+
+[project.scripts]
+a320-ecam = "a320_ecam.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/a320_ecam"]

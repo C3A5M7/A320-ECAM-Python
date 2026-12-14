@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="assets/logo.png" height="128px" />
+    <img src="assets/Logo.png" height="128px" />
     <h1 align="center">ECAM A320 python</h1>
 </p>
 
@@ -109,9 +109,6 @@ If GO-AROUND
 
 You can Drag the Right side of the window to see some details about each parts of the display
 
-
-
-
 ## Quick Start / Install
 
 ### With pip
@@ -119,13 +116,13 @@ You can Drag the Right side of the window to see some details about each parts o
 You can download the project with:
 
 ```bash
-pip install picross-python
+pip install A320-ECAM
 ```
 
 and then launch it with:
 
 ```bash
-sudo picross-python
+sudo A320-ECAM
 ```
 
 ### From source
@@ -133,8 +130,8 @@ sudo picross-python
 The first way to use my project is to clone the repo and launch it with :
 
 ```bash
-git clone https://github.com/C3A5M7/Picross-py.git
-cd Picross-py
+git clone https://github.com/C3A5M7/A320-ECAM-Python.git
+cd A320-ECAM
 ```
 
 then install turtle and keyboard:
@@ -146,7 +143,7 @@ pip install turtle keyboard
 then you can just launch the program with:
 
 ```bash
-sudo python3 Picross-game-in-py.py
+sudo python3 src/ECAM.py
 ```
 
 ## AI use

@@ -1354,77 +1354,69 @@ def update_FLAPS(N,n):
     Flaps_position(N,n)
 
 
+def main():
+    screen = Screen()
+    screen.setup(width=500, height=500)
+    speed(0)
+    tracer(0,0)
+    start()
 
-screen = Screen()
-screen.setup(width=500, height=500)
-speed(0)
-tracer(0,0)
-start()
+    Circular_Gauge(-100,140,40)
+    Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
+    Throttle_ring(-100,180,40,20)  
 
-Circular_Gauge(-100,140,40)
-Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
-Throttle_ring(-100,180,40,20)  
+    Circular_Gauge(100,140,40)
+    Arrow(100,180,40,0)
+    Throttle_ring(100,180,40,20)
 
-Circular_Gauge(100,140,40)
-Arrow(100,180,40,0)
-Throttle_ring(100,180,40,20)
+    EGT_Gauge(100,40,40,15)
+    EGT_Arrow(100,80,40,15)
+    EGT_Gauge(-100,40,40,15)
+    EGT_Arrow(-100,80,40,15)
 
-EGT_Gauge(100,40,40,15)
-EGT_Arrow(100,80,40,15)
-EGT_Gauge(-100,40,40,15)
-EGT_Arrow(-100,80,40,15)
+    default_screen()
+    FOB(15000)
+    FuelFlow_Left(0)
+    FuelFlow_Right(0)
 
+    N2_Left(0)
+    N2_Right(0)
+    hideturtle()
 
+    tracer(1,0)
+    Title_screen()
 
+    clear()
 
-default_screen()
-FOB(15000)
-FuelFlow_Left(0)
-FuelFlow_Right(0)
+    tracer(0,0)
+    start()
 
+    Circular_Gauge(-100,140,40)
+    Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
+    Throttle_ring(-100,180,40,20)  
 
-N2_Left(0)
-N2_Right(0)
-hideturtle()
+    Circular_Gauge(100,140,40)
+    Arrow(100,180,40,0)
+    Throttle_ring(100,180,40,20)
 
-tracer(1,0)
-Title_screen()
+    EGT_Gauge(100,40,40,0)
+    EGT_Arrow(100,80,40,0)
+    EGT_Gauge(-100,40,40,0)
+    EGT_Arrow(-100,80,40,0)
 
-clear()
+    default_screen()
+    FOB(15000)
+    FuelFlow_Left(0)
+    FuelFlow_Right(0)
 
-tracer(0,0)
-start()
-
-Circular_Gauge(-100,140,40)
-Arrow(-100,180,40,0)                # size to fit size from gauge and y= y_gauge + size_gauge
-Throttle_ring(-100,180,40,20)  
-
-Circular_Gauge(100,140,40)
-Arrow(100,180,40,0)
-Throttle_ring(100,180,40,20)
-
-EGT_Gauge(100,40,40,0)
-EGT_Arrow(100,80,40,0)
-EGT_Gauge(-100,40,40,0)
-EGT_Arrow(-100,80,40,0)
-
-
-
-default_screen()
-FOB(15000)
-FuelFlow_Left(0)
-FuelFlow_Right(0)
-
-ENGINE_RATING(60,'CLB','CadetBlue1','chartreuse')
-Flaps_position(0,0)
-N2_Left(0)
-N2_Right(0)
-hideturtle()
-tracer(1,0)
-Control()
+    ENGINE_RATING(60,'CLB','CadetBlue1','chartreuse')
+    Flaps_position(0,0)
+    N2_Left(0)
+    N2_Right(0)
+    hideturtle()
+    tracer(1,0)
+    Control()
 
 
-
-
-
-
+if __name__ == "__main__":
+    main()
